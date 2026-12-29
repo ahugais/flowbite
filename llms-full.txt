@@ -20,7 +20,7 @@
 - [Figma](https://flowbite.com/figma/) and [Flowbite Pro](https://flowbite.com/pro/) describe the design system and commercial editions. Treat paid previews as protected.
 - [Tailwind CSS cheat sheet](https://flowbite.com/tools/tailwind-cheat-sheet/) lists utilities by category.
 - [Blog](https://flowbite.com/blog/) covers tutorials and releases.
-- [Source repository](https://github.com/themesberg/flowbite) contains the open-source library.
+- [Source repository](https://github.com/bergside/flowbite) contains the open-source library.
 - [Full public documentation](https://flowbite.com/llms-full.txt) combines the public guides and examples. For one guide, append index.md to its trailing slash. For example, [Buttons in Markdown](https://flowbite.com/docs/components/buttons/index.md).
 
 ## Documentation
@@ -716,7 +716,7 @@ The breaking changes do not apply to the data attributes interface, only for obj
 ### v1.6.6
 
 - new device mockups component
-- add nested accordions feature ([#266](https://github.com/themesberg/flowbite/issues/266) issue fixed by (@jneuendorf)[https://github.com/jneuendorf])
+- add nested accordions feature ([#266](https://github.com/bergside/flowbite/issues/266) issue fixed by (@jneuendorf)[https://github.com/jneuendorf])
 - make init functions (ie. `initDropdowns`, `initFlowbite`) available via the `window` object
 - fix Nuxt.js documentation config path for Tailwind CSS
 
@@ -724,7 +724,7 @@ The breaking changes do not apply to the data attributes interface, only for obj
 
 - New gallery component
 - New jumbotron component
-- LiveView support ([issue #486](https://github.com/themesberg/flowbite/issues/486)) for Phoenix by [@jmnda-dev](https://github.com/jmnda-dev)
+- LiveView support ([issue #486](https://github.com/bergside/flowbite/issues/486)) for Phoenix by [@jmnda-dev](https://github.com/jmnda-dev)
 - Improve modal responsive behaviour by centering it vertically
 - Improve Svelte getting started guide by [@shinokada](https://github.com/shinokada)
 - Improve font smoothing by adding antialiasing to the docs and examples
@@ -735,7 +735,7 @@ The breaking changes do not apply to the data attributes interface, only for obj
 - New bottom navigation component
 - New sticky banner component
 - Export initFlowbite to set up event listeners for all data attributes
-- Fix for Turbo Frame load events ([issue #88](https://github.com/themesberg/flowbite/issues/88))
+- Fix for Turbo Frame load events ([issue #88](https://github.com/bergside/flowbite/issues/88))
 - Include WindiCSS on NPM (thanks to [@rgvillanueva28](https://github.com/rgvillanueva28))
 - Adds close tooltips with esc key to meet WCAG (by [@daveholst](https://github.com/daveholst))
 - Astro integration guide
@@ -746,11 +746,11 @@ The breaking changes do not apply to the data attributes interface, only for obj
 
 ### v1.6.3
 
-- Added dropdown hover functionality with delay option and examples ([issue #208](https://github.com/themesberg/flowbite/issues/208))
-- Fixed clicking outside of the Popover component not closing when using the "click" trigger type ([issue #242](https://github.com/themesberg/flowbite/issues/242))
-- Introduced the "none" option for Tooltip, Speed Dial, Popover and Dropdown components for trigger type ([issue #181](https://github.com/themesberg/flowbite/issues/181))
-- Fixed Tooltip and Popover click events on Safari browsers when using mobile devices ([issue #246](https://github.com/themesberg/flowbite/issues/246) and [issue #413](https://github.com/themesberg/flowbite/issues/413))
-- Improve the consistency of the dropdown components across the whole documentation using `border-lg` ([issue #276](https://github.com/themesberg/flowbite/issues/276))
+- Added dropdown hover functionality with delay option and examples ([issue #208](https://github.com/bergside/flowbite/issues/208))
+- Fixed clicking outside of the Popover component not closing when using the "click" trigger type ([issue #242](https://github.com/bergside/flowbite/issues/242))
+- Introduced the "none" option for Tooltip, Speed Dial, Popover and Dropdown components for trigger type ([issue #181](https://github.com/bergside/flowbite/issues/181))
+- Fixed Tooltip and Popover click events on Safari browsers when using mobile devices ([issue #246](https://github.com/bergside/flowbite/issues/246) and [issue #413](https://github.com/bergside/flowbite/issues/413))
+- Improve the consistency of the dropdown components across the whole documentation using `border-lg` ([issue #276](https://github.com/bergside/flowbite/issues/276))
 - Added the optional closable option to the Modal component preventing it from being closed when hitting the ESC button (thanks for the PR [@CorwinDev](https://github.com/CorwinDev))
 - Improved sidebar component examples by including a hamburger icon and multiple layouts
 
@@ -983,7 +983,7 @@ The Flowbite name and logos are trademarks of Bergside Inc. Learn more about the
 
 ## Released code
 
-The released code is licensed under the [MIT license](https://github.com/themesberg/flowbite/blob/main/README.md).
+The released code is licensed under the [MIT license](https://github.com/bergside/flowbite/blob/main/README.md).
 
 Copyright (c) Themesberg (Bergside Inc.)
 
@@ -1423,7 +1423,7 @@ Learn how to <a href="https://flowbite.com/docs/getting-started/flask/">install 
 
 ## Github repository
 
-The source files are also available to be cloned or downloaded from the official <a href="https://github.com/themesberg/flowbite">FlowBite Github repository</a>. Don't forget to give it a star if you appreciate the project.
+The source files are also available to be cloned or downloaded from the official <a href="https://github.com/bergside/flowbite">FlowBite Github repository</a>. Don't forget to give it a star if you appreciate the project.
 
 ---
 
@@ -13368,10 +13368,10 @@ Use this example to show a OG preview of the URL that is being shared inside the
          <span class="text-sm text-body">11:46</span>
       </div>
       <p class="text-sm py-2.5 text-body">Check out this open-source UI component library based on Tailwind CSS:</p>
-      <p class="text-sm pb-2.5"><a href="https://github.com/themesberg/flowbite" class="text-fg-brand underline hover:no-underline font-medium break-all">https://github.com/themesberg/flowbite</a></p>
+      <p class="text-sm pb-2.5"><a href="https://github.com/bergside/flowbite" class="text-fg-brand underline hover:no-underline font-medium break-all">https://github.com/bergside/flowbite</a></p>
       <a href="#" class="bg-neutral-tertiary rounded-base p-4 mb-2 hover:bg-neutral-quaternary">
         <img src="/docs/images/og-image.png" class="rounded-base mb-2" />
-        <span class="text-sm font-medium text-heading">GitHub - themesberg/flowbite: The most popular and open source libra ...</span>
+        <span class="text-sm font-medium text-heading">GitHub - bergside/flowbite: The most popular and open source libra ...</span>
         <p class="text-xs text-body font-normal mt-2">github.com</p>
       </a>
       <span class="text-sm text-body">Delivered</span>
@@ -13837,10 +13837,10 @@ Use this example to show a URL preview with the user profile and timestamp outsi
       </div>
       <div class="flex flex-col leading-1.5 p-4 bg-neutral-secondary-soft rounded-e-base rounded-es-bas">
       <p class="text-sm py-2.5 text-body">Check out this open-source UI component library based on Tailwind CSS:</p>
-      <p class="text-sm pb-2.5"><a href="https://github.com/themesberg/flowbite" class="text-fg-brand underline hover:no-underline font-medium break-all">https://github.com/themesberg/flowbite</a></p>
+      <p class="text-sm pb-2.5"><a href="https://github.com/bergside/flowbite" class="text-fg-brand underline hover:no-underline font-medium break-all">https://github.com/bergside/flowbite</a></p>
       <a href="#" class="bg-neutral-tertiary rounded-base p-4 mb-2 hover:bg-neutral-quaternary">
         <img src="/docs/images/og-image.png" class="rounded-base mb-2" />
-        <span class="text-sm font-medium text-heading">GitHub - themesberg/flowbite: The most popular and open source libra ...</span>
+        <span class="text-sm font-medium text-heading">GitHub - bergside/flowbite: The most popular and open source libra ...</span>
         <p class="text-xs text-body font-normal mt-2">github.com</p>
       </a>
       </div>
@@ -14177,10 +14177,10 @@ This example can be used to show a URL preview with a transparent background.
             <span class="text-sm text-body">11:46</span>
         </div>
       <p class="text-sm py-2.5 text-body">Check out this open-source UI component library based on Tailwind CSS:</p>
-      <p class="text-sm pb-2.5"><a href="https://github.com/themesberg/flowbite" class="text-fg-brand underline hover:no-underline font-medium break-all">https://github.com/themesberg/flowbite</a></p>
+      <p class="text-sm pb-2.5"><a href="https://github.com/bergside/flowbite" class="text-fg-brand underline hover:no-underline font-medium break-all">https://github.com/bergside/flowbite</a></p>
       <a href="#" class="bg-neutral-tertiary rounded-base p-4 mb-2 hover:bg-neutral-quaternary">
         <img src="/docs/images/og-image.png" class="rounded-base mb-2" />
-        <span class="text-sm font-medium text-heading">GitHub - themesberg/flowbite: The most popular and open source libra ...</span>
+        <span class="text-sm font-medium text-heading">GitHub - bergside/flowbite: The most popular and open source libra ...</span>
         <p class="text-xs text-body font-normal mt-2">github.com</p>
       </a>
       <span class="text-sm text-body">Delivered</span>
@@ -19154,7 +19154,7 @@ You can set the `primary` color class which is by default set to blue to add you
 
 We are working on the API to provide language support for the datepicker.
 
-Until then, please refer to this [solution from GitHub](https://github.com/themesberg/flowbite/issues/32#issuecomment-1420422922).
+Until then, please refer to this [solution from GitHub](https://github.com/bergside/flowbite/issues/32#issuecomment-1420422922).
 
 ## Timepicker
 
@@ -25005,7 +25005,7 @@ This footer component can be used to show your brand's logo, multiple rows of we
                   <h2 class="mb-6 text-sm font-semibold text-heading uppercase">Follow us</h2>
                   <ul class="text-body font-medium">
                       <li class="mb-4">
-                          <a href="https://github.com/themesberg/flowbite" class="hover:underline ">Github</a>
+                          <a href="https://github.com/bergside/flowbite" class="hover:underline ">Github</a>
                       </li>
                       <li>
                           <a href="https://discord.gg/4eeurUVvTy" class="hover:underline">Discord</a>
@@ -37574,7 +37574,7 @@ index.html.heex
                     <h2 class="mb-6 text-sm font-semibold text-gray-900 uppercase dark:text-white">Follow us</h2>
                     <ul class="text-gray-600 dark:text-gray-400">
                         <li class="mb-4">
-                            <a href="https://github.com/themesberg/flowbite" class="hover:underline ">Github</a>
+                            <a href="https://github.com/bergside/flowbite" class="hover:underline ">Github</a>
                         </li>
                         <li>
                             <a href="https://discord.gg/4eeurUVvTy" class="hover:underline">Discord</a>
@@ -55687,7 +55687,7 @@ Choose your stack to see where to install Flowbite, how to load its styles and h
 - [Customize your theme](/docs/customize/theming/) and set up [dark mode](/docs/customize/dark-mode/).
 - Browse [Flowbite Illustrations](/illustrations/) or learn about [design fundamentals](https://www.enhanceui.com/?ref=flowbite-introduction).
 - Upgrading an existing project? See the [Tailwind CSS migration guide](/docs/getting-started/quickstart/#tailwind-css-v3-to-v4).
-- Read the [open-source license](/docs/getting-started/license/) and [contribute on GitHub](https://github.com/themesberg/flowbite).
+- Read the [open-source license](/docs/getting-started/license/) and [contribute on GitHub](https://github.com/bergside/flowbite).
 - Join the [Discord community](https://discord.gg/4eeurUVvTy), watch [Flowbite on YouTube](https://www.youtube.com/channel/UC_Ms4V2kYDsh7F_CSsHyQ6A) or [work with us](/work-with-us/).
 
 Flowbite was created by [Zoltán Szőgyényi](https://twitter.com/zoltanszogyenyi) and [Robert Tanislav](https://twitter.com/RobertTanislav).

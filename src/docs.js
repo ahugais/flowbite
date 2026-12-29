@@ -789,9 +789,9 @@ const formatStarCount = (count) => {
 };
 
 const stars = document.getElementById('github_stars');
-if (stars) {
+if (stars?.dataset.repository) {
     try {
-        const response = await fetch('https://api.github.com/repos/themesberg/flowbite');
+        const response = await fetch(`https://api.github.com/repos/${stars.dataset.repository}`);
         if (response.ok) {
             const { stargazers_count } = await response.json();
             if (Number.isFinite(stargazers_count)) {

@@ -178,7 +178,7 @@ You can set the `primary` color class which is by default set to blue to add you
 
 We are working on the API to provide language support for the datepicker. 
 
-Until then, please refer to this [solution from GitHub](https://github.com/themesberg/flowbite/issues/32#issuecomment-1420422922).
+Until then, please refer to this [solution from GitHub](https://github.com/bergside/flowbite/issues/32#issuecomment-1420422922).
 
 ## Timepicker
 

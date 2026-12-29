@@ -20,7 +20,13 @@ const run = (command, args, cwd = root) =>
     });
 run(process.execPath, ['scripts/prepare-v4-archive.mjs', archive]);
 
-test('v4 archive preserves the pre-UI SDK component code and README', () => {
+const archivedText = (file) =>
+    run('git', ['show', `${source}:${file}`]).replace(
+        /\bthemesberg\/flowbite(?![\w-])/g,
+        'bergside/flowbite'
+    );
+
+test('v4 preserves the pre-UI SDK source and README with the current repository links', () => {
     const files = run('git', [
         'ls-tree',
         '-r',
@@ -34,7 +40,7 @@ test('v4 archive preserves the pre-UI SDK component code and README', () => {
     for (const file of files) {
         assert.equal(
             readFileSync(join(archive, file), 'utf8'),
-            run('git', ['show', `${source}:${file}`]),
+            archivedText(file),
             file
         );
     }
@@ -42,7 +48,7 @@ test('v4 archive preserves the pre-UI SDK component code and README', () => {
         .trim()
         .split('\n');
     for (const file of docs) {
-        const original = run('git', ['show', `${source}:${file}`])
+        const original = archivedText(file)
             .replaceAll(
                 'https://flowbite.com/docs/',
                 'https://v4.flowbite.com/docs/'
@@ -55,6 +61,7 @@ test('v4 archive preserves the pre-UI SDK component code and README', () => {
     }
     const pkg = JSON.parse(readFileSync(join(archive, 'package.json'), 'utf8'));
     assert.equal(pkg.version, '4.0.2');
+    assert.equal(pkg.repository, 'https://github.com/bergside/flowbite.git');
     assert.equal(pkg.private, true);
     assert.equal(pkg.dependencies['flowbite-datepicker'], '2.0.0');
     assert.equal(pkg.devDependencies['@ui-sdk/web'], undefined);

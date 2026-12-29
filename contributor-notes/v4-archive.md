@@ -39,7 +39,9 @@ npm start
 
 Open `http://localhost:1314/docs/getting-started/introduction/`. The v5 development server continues to use port 1313.
 
-From the main repository, run `node --test tests/docs-versions.mjs` to verify that the archive preserves the original component source and README, changes only the documented URLs in its content, includes its local images, and renders valid navigation and fallback links.
+The archive updates links to [the Flowbite repository](https://github.com/bergside/flowbite) and its GitHub API endpoint while keeping the v4 source commit pinned. Links to other projects retain their original owners.
+
+From the main repository, run `node --test tests/docs-versions.mjs` to verify the archived source, README, documentation links, local images and navigation.
 
 ## Host on Vercel
 

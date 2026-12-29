@@ -159,7 +159,7 @@ The breaking changes do not apply to the data attributes interface, only for obj
 ### v1.6.6
 
 - new device mockups component
-- add nested accordions feature ([#266](https://github.com/themesberg/flowbite/issues/266) issue fixed by (@jneuendorf)[https://github.com/jneuendorf])
+- add nested accordions feature ([#266](https://github.com/bergside/flowbite/issues/266) issue fixed by (@jneuendorf)[https://github.com/jneuendorf])
 - make init functions (ie. `initDropdowns`, `initFlowbite`) available via the `window` object
 - fix Nuxt.js documentation config path for Tailwind CSS
 
@@ -167,7 +167,7 @@ The breaking changes do not apply to the data attributes interface, only for obj
 
 - New gallery component
 - New jumbotron component
-- LiveView support ([issue #486](https://github.com/themesberg/flowbite/issues/486)) for Phoenix by [@jmnda-dev](https://github.com/jmnda-dev)
+- LiveView support ([issue #486](https://github.com/bergside/flowbite/issues/486)) for Phoenix by [@jmnda-dev](https://github.com/jmnda-dev)
 - Improve modal responsive behaviour by centering it vertically
 - Improve Svelte getting started guide by [@shinokada](https://github.com/shinokada)
 - Improve font smoothing by adding antialiasing to the docs and examples
@@ -178,7 +178,7 @@ The breaking changes do not apply to the data attributes interface, only for obj
 - New bottom navigation component
 - New sticky banner component
 - Export initFlowbite to set up event listeners for all data attributes
-- Fix for Turbo Frame load events ([issue #88](https://github.com/themesberg/flowbite/issues/88))
+- Fix for Turbo Frame load events ([issue #88](https://github.com/bergside/flowbite/issues/88))
 - Include WindiCSS on NPM (thanks to [@rgvillanueva28](https://github.com/rgvillanueva28))
 - Adds close tooltips with esc key to meet WCAG (by [@daveholst](https://github.com/daveholst))
 - Astro integration guide
@@ -189,11 +189,11 @@ The breaking changes do not apply to the data attributes interface, only for obj
 
 ### v1.6.3
 
-- Added dropdown hover functionality with delay option and examples ([issue #208](https://github.com/themesberg/flowbite/issues/208))
-- Fixed clicking outside of the Popover component not closing when using the "click" trigger type ([issue #242](https://github.com/themesberg/flowbite/issues/242))
-- Introduced the "none" option for Tooltip, Speed Dial, Popover and Dropdown components for trigger type ([issue #181](https://github.com/themesberg/flowbite/issues/181))
-- Fixed Tooltip and Popover click events on Safari browsers when using mobile devices ([issue #246](https://github.com/themesberg/flowbite/issues/246) and [issue #413](https://github.com/themesberg/flowbite/issues/413))
-- Improve the consistency of the dropdown components across the whole documentation using `border-lg` ([issue #276](https://github.com/themesberg/flowbite/issues/276))
+- Added dropdown hover functionality with delay option and examples ([issue #208](https://github.com/bergside/flowbite/issues/208))
+- Fixed clicking outside of the Popover component not closing when using the "click" trigger type ([issue #242](https://github.com/bergside/flowbite/issues/242))
+- Introduced the "none" option for Tooltip, Speed Dial, Popover and Dropdown components for trigger type ([issue #181](https://github.com/bergside/flowbite/issues/181))
+- Fixed Tooltip and Popover click events on Safari browsers when using mobile devices ([issue #246](https://github.com/bergside/flowbite/issues/246) and [issue #413](https://github.com/bergside/flowbite/issues/413))
+- Improve the consistency of the dropdown components across the whole documentation using `border-lg` ([issue #276](https://github.com/bergside/flowbite/issues/276))
 - Added the optional closable option to the Modal component preventing it from being closed when hitting the ESC button (thanks for the PR [@CorwinDev](https://github.com/CorwinDev))
 - Improved sidebar component examples by including a hamburger icon and multiple layouts
 
