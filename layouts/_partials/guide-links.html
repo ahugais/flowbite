@@ -1,0 +1,15 @@
+{{- /* Use the same items for the visual cards and the public Markdown guide. */ -}}
+{{- $links := slice -}}
+{{- if eq .name "start" -}}
+  {{- $links = .page.Params.start_cards -}}
+{{- else -}}
+  {{- range where hugo.Data.sidebar "icons" .name -}}
+    {{- $group := .slug -}}
+    {{- range .pages -}}
+      {{- $slug := .slug | default (.title | urlize) -}}
+      {{- $href := printf "/docs/%s/%s/" $group $slug -}}
+      {{- $links = $links | append (dict "title" .title "href" $href "icon" $slug) -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $links -}}

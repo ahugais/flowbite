@@ -1,0 +1,13 @@
+{{- partial "markdown/llms.txt" . }}
+## Public documentation and examples
+
+The following guides include standard code examples. For each page's additional UI SDK examples, use its Markdown link.
+{{- range site.RegularPages.ByTitle -}}
+  {{- if and (ne .Params.sitemap_exclude true) (not (in (default "" .Params.robots) "noindex")) -}}
+    {{- $url := printf "%s%s" site.Params.homepage .RelPermalink -}}
+    {{- $body := partial "markdown/page.html" (dict "page" . "compact" true) -}}
+    {{- $body = replaceRE "(?m)[ \t]+$" "" $body -}}
+    {{- printf "\n\n---\n\n# %s\n\n%s\n\n[Web page](%s) · [Markdown](%sindex.md)\n\n%s" .Title .Description $url $url (trim $body " \n\t\r") -}}
+  {{- end -}}
+{{- end -}}
+{{ printf "\n" -}}

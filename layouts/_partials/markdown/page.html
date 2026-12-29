@@ -1,8 +1,22 @@
 {{- /* Read source independently of Hugo's page-content cache. The HTML renderer
      owns shortcode offsets; exports must not invoke its content methods. */ -}}
-{{- $page := . -}}
-{{- $content := os.ReadFile .File.Filename -}}
+{{- $page := .page -}}
+{{- $compact := .compact -}}
+{{- $content := os.ReadFile $page.File.Filename -}}
 {{- $content = replaceRE `(?s)^---\r?\n.*?\r?\n---\r?\n` "" $content -}}
+{{- range findRESubmatch `\{\{<\s*guide-cards\s+"([\w-]+)"\s*>\}\}` $content -}}
+  {{- $lines := slice -}}
+  {{- range partial "guide-links.html" (dict "page" $page "name" (index . 1)) -}}
+    {{- $link := printf "- [%s](%s%s)" .title $page.Site.Params.homepage .href -}}
+    {{- with .description }}{{ $link = printf "%s — %s" $link . }}{{ end -}}
+    {{- $lines = $lines | append $link -}}
+  {{- end -}}
+  {{- $content = replace $content (index . 0) (delimit $lines "\n") -}}
+{{- end -}}
+{{- range findRESubmatch `(?s)\{\{<\s*prompt\s*>\}\}(.*?)\{\{<\s*/prompt\s*>\}\}` $content -}}
+  {{- $prompt := replace (strings.TrimSpace (index . 1)) "\n" "\n> " -}}
+  {{- $content = replace $content (index . 0) (printf "> %s" $prompt) -}}
+{{- end -}}
 {{- range slice "code" "example" -}}
   {{- $name := . -}}
   {{- $pattern := printf `(?s)\{\{<\s*%s\s.*?>\}\}(.*?)\{\{<\s*/%s\s*>\}\}` $name $name -}}
@@ -28,14 +42,19 @@
       {{- with partial "agentic/javascript.html" (dict "JavaScript" $javascript "Component" $component "Markup" $inner) -}}
         {{- $replacement = printf "%s%s" $replacement (partial "markdown/code-fence.html" (dict "Code" . "Language" "javascript")) -}}
       {{- end -}}
-      {{- with $agentic -}}
-        {{- $source := resources.Get (printf "agentic/%s.html" .) -}}
-        {{- if not $source -}}{{- errorf "Missing agentic example: %s" . -}}{{- end -}}
+      {{- if and $agentic (not $compact) -}}
+        {{- $source := resources.Get (printf "agentic/%s.html" $agentic) -}}
+        {{- if not $source -}}{{- errorf "Missing agentic example: %s" $agentic -}}{{- end -}}
         {{- $label := partial "markdown/attribute.html" (dict "Name" "agentic_label" "Markup" $opening) -}}
         {{- $value := partial "markdown/attribute.html" (dict "Name" "agentic_value" "Markup" $opening) -}}
         {{- $code := partial "agentic/code.html" (dict "Component" $component "Example" $agentic "Markup" $source.Content "Label" $label "Value" $value) -}}
         {{- $replacement = printf "%s\nUI SDK:\n%s" $replacement (partial "markdown/code-fence.html" (dict "Code" $code "Language" "html")) -}}
       {{- end -}}
+    {{- end -}}
+    {{- /* Keep the exported code fence and filename inside their numbered step. */ -}}
+    {{- if and $page.Params.guide_steps (in $content (printf "\n   %s" $whole)) -}}
+      {{- $whole = printf "   %s" $whole -}}
+      {{- $replacement = replaceRE `(?m)^([^\r\n])` "   $1" (trim $replacement "\r\n") -}}
     {{- end -}}
     {{- $content = replace $content $whole $replacement -}}
   {{- end -}}
@@ -49,6 +68,6 @@
 {{- range findRESubmatch `\{\{[<%]\s*param\s+["']?([a-zA-Z0-9._-]+)["']?\s*[>%]\}\}` $content -}}
   {{- $content = replace $content (index . 0) (string ($page.Param (index . 1))) -}}
 {{- end -}}
-{{- $content = replaceRE `\{\{[<%]\s*current_version\s*[>%]\}\}` (string .Site.Params.current_version) $content -}}
+{{- $content = replaceRE `\{\{[<%]\s*current_version\s*[>%]\}\}` (string $page.Site.Params.current_version) $content -}}
 {{- $content = replaceRE `\{\{[<%]\s*requires_[a-z0-9_]+\s*[>%]\}\}` "" $content -}}
 {{- return $content -}}

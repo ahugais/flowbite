@@ -5,8 +5,8 @@ description: Learn how to integrate UI SDK with Tailwind CSS and Flowbite to bui
 group: getting-started
 toc: true
 
-previous: Changelog
-previousLink: getting-started/changelog/
+previous: v0
+previousLink: ai-tools/v0/
 next: MCP UI
 nextLink: getting-started/mcp-ui/
 ---

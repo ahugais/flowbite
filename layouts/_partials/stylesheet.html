@@ -2,3 +2,15 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@docsearch/css@alpha" />
 <link id="theme" rel="stylesheet" href="{{ index (partialCached "docs-assets.html" .) "main.css" }}">
+{{- if .Params.guide_steps }}
+<style>{{ (resources.Get "css/guide-steps.css" | minify).Content | safeCSS }}</style>
+{{- end }}
+{{- if .HasShortcode "guide-cards" }}
+<style>{{ (resources.Get "css/guide-cards.css" | minify).Content | safeCSS }}</style>
+{{- end }}
+{{- if .HasShortcode "prompt" }}
+<style>{{ (resources.Get "css/prompt.css" | minify).Content | safeCSS }}</style>
+{{- with resources.Get "js/prompt.js" | minify }}
+<script defer src="{{ .RelPermalink }}?v={{ substr (sha256 .Content) 0 16 }}"></script>
+{{- end }}
+{{- end }}

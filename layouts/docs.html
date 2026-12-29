@@ -381,6 +381,16 @@
               </aside>
             {{ end }}
             
+            {{ if eq .Params.group "ai-tools" }}
+              <aside class="mb-5" aria-label="Integration requires {{ .LinkTitle }}">
+                <span class="inline-flex items-center justify-between px-1 py-1 pr-4 text-sm text-body bg-neutral-primary-soft border border-default rounded-full hover:bg-neutral-tertiary">
+                  {{ with partial "ai-tool-logo.html" (dict "tool" .File.ContentBaseName "size" 16) }}
+                    <span class="text-xs rounded-full bg-neutral-primary-medium px-3 py-1.5 mr-3">{{ . }}</span>
+                  {{ end }}
+                  <span class="text-sm font-medium">Requires {{ .LinkTitle }}</span>
+                </span>
+              </aside>
+            {{- end }}
             <h1 class="inline-block mb-3 text-3xl font-semibold tracking-tight text-heading" id="content">{{ .Title | markdownify }}</h1>
             <p class="text-lg text-body">{{ .Page.Params.Description | markdownify }}</p>
           </div>

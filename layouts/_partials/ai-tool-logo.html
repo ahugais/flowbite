@@ -1,0 +1,7 @@
+{{- /* Use image files so gradients and masks won't collide with inline SVGs in the TOC. */ -}}
+{{- $tool := .tool -}}
+{{- $size := .size -}}
+{{- $monochrome := slice "grok-build" "cursor" "z-ai" "hermes" "eve" "mistral" "opencode" "windsurf" "jetbrains" "zed" "github-copilot" "cline" "goose" "v0" -}}
+{{- with resources.Get (printf "icons/ai-tools/%s.svg" $tool) -}}
+  <img src="{{ .RelPermalink }}" alt="" width="{{ $size }}" height="{{ $size }}" class="shrink-0{{ if in $monochrome $tool }} dark:invert{{ end }}" />
+{{- end -}}

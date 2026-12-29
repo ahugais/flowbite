@@ -18,6 +18,10 @@ FORMS = ['input-field', 'file-input', 'search-input', 'number-input', 'phone-inp
 
 TYPOGRAPHY = ['headings', 'paragraphs', 'blockquote', 'images', 'lists', 'links', 'text', 'hr']
 PLUGINS = ['wysiwyg', 'charts', 'datatables']
+GUIDES = [f'getting-started/{slug}' for slug in ['introduction', 'ui-sdk', 'mcp-ui', 'react', 'mcp', 'llm']]
+AI_GUIDES = sorted(f'ai-tools/{page.stem}' for page in
+                   (Path(__file__).resolve().parents[1] / 'content/ai-tools').glob('*.md'))
+GUIDES += AI_GUIDES
 
 class PageText(HTMLParser):
     def __init__(self):
@@ -69,22 +73,76 @@ def check_output(project, output):
     config = (project / 'config.yml').read_text()
     version = re.search(r'^\s*current_version:\s*(\S+)', config, re.M).group(1)
     homepage = re.search(r'^\s*homepage:\s*"([^"]+)"', config, re.M).group(1)
+    mcp_url = re.search(r'^\s*mcp_server_url:\s*"([^"]+)"', config, re.M).group(1)
+    short = (output / 'llms.txt').read_text()
+    full = (output / 'llms-full.txt').read_text()
+    assert full.startswith(short) and 'strictly forbidden' in short
+    assert not re.search(r'\{\{[<%]|\ufffd', full)
+    mcp = (output / 'getting-started/mcp/index.html').read_text()
+    sidebar = mcp.split('id="sidebar-category-ai-tools"', 1)[1].split('</details>', 1)[0]
+    assert sorted(re.findall(r'href="/docs/(ai-tools/[^/]+)/"', sidebar)) == AI_GUIDES
+    for guide in AI_GUIDES:
+        assert f'href="/docs/{guide}/"' in mcp.split('id="mainContent"', 1)[1], guide
+        assert f'/icons/{guide}.svg"' in sidebar, guide
+    intro = (output / 'getting-started/introduction/index.html').read_text().split('id="mainContent"', 1)[1]
+    intro_md = (output / 'getting-started/introduction/index.md').read_text()
+    assert 'youtube.com/embed/KaLxCiilHns' in intro
+    for group in ('ai-tools', 'integrations'):
+        navigation = mcp.split(f'id="sidebar-category-{group}"', 1)[1].split('</details>', 1)[0]
+        cards = intro.split(f'data-guide-cards="{group}"', 1)[1].split('</div>', 1)[0]
+        links = re.findall(r'href="([^"]+)"', navigation)
+        assert links and links == re.findall(r'href="([^"]+)"', cards), group
+        assert all(homepage + link in intro_md for link in links), group
+    for guide in GUIDES:
+        assert f'/docs/{guide}/)' in short
+        assert f'/docs/{guide}/index.md)' in full
     for path in output.rglob('index.md'):
         markdown = path.read_text()
         assert not re.search(r'\{\{[<%]', markdown), path
         assert not re.search(r"""\bsrc=["']https?://(?:www\.)?flowbite\.com/docs/images/""", markdown), path
-    for slug in ['ui-sdk', 'mcp-ui', 'react']:
-        html = (output / f'getting-started/{slug}/index.html').read_text()
-        assert not re.search(r'\{\{(?:<|&lt;)|(?:>|&gt;)\}\}|\ufffd', html), slug
-        source = (project / f'content/getting-started/{slug}.md').read_text()
+    for route in GUIDES:
+        html = (output / f'{route}/index.html').read_text()
+        assert not re.search(r'\{\{(?:<|&lt;)|(?:>|&gt;)\}\}|\ufffd', html), route
+        source = (project / f'content/{route}.md').read_text()
         parser = CodeBlocks()
         parser.feed(html)
         for code in re.findall(r'\{\{< code .*?>\}\}(.*?)\{\{< /code >\}\}', source, re.S):
             code = code.replace('{{< param homepage >}}', homepage)
+            code = code.replace('{{< param mcp_server_url >}}', mcp_url)
             code = code.replace('{{< current_version >}}', version)
-            assert code.strip() in parser.blocks, (slug, 'Incomplete code block', code[:60])
-        markdown = (output / f'getting-started/{slug}/index.md').read_text()
-        assert not re.search(r'\{\{[<%]', markdown), slug
+            assert code.strip() in parser.blocks, (route, 'Incomplete code block', code[:60])
+        markdown = (output / f'{route}/index.md').read_text()
+        assert not re.search(r'\{\{[<%]', markdown), route
+        prompts = re.findall(r'\{\{< prompt >\}\}\n(.+?)\n\{\{< /prompt >\}\}', source, re.S)
+        if route.startswith('ai-tools/') or route in ['getting-started/mcp', 'getting-started/llm', 'getting-started/introduction']:
+            assert prompts and not re.search(r'^> ', source, re.M), route
+        assert html.count('aria-label="Copy prompt"') == len(prompts), route
+        assert html.count('/js/prompt.min.js?v=') == int(bool(prompts)), route
+        for prompt in prompts:
+            assert '> ' + prompt in markdown, route
+        if route.startswith('ai-tools/') or route == 'getting-started/mcp':
+            for rendered in [html, markdown]:
+                assert mcp_url in rendered and 'npx flowbite-mcp' not in rendered, route
+                assert 'Allow access' in rendered, route
+                assert 'Use Flowbite as project context' in rendered, route
+                assert '/dashboard/mcp-settings/' in rendered and 'Personal API keys' not in rendered, route
+                for path in ('/login/?next=', '/register/?next='):
+                    assert path in rendered, route
+            assert 'counter(list-item)' in html and '<ol start=' not in html, route
+            assert re.search(r'<ol>.*?data-clipboard-content.*?</ol>', html, re.S), route
+            assert re.search(r'^   ```(bash|json|text)$', markdown, re.M), route
+            assert not re.search(r'^ +$', markdown, re.M), route
+        if route.startswith('ai-tools/'):
+            tool = route.split('/')[-1]
+            name = re.search(r'^linkTitle: (.+)$', source, re.M).group(1)
+            intro = html.split('id="introContent"', 1)[1].split('id="mainContent"', 1)[0]
+            badge, heading = intro.split('<h1 ', 1)
+            assert f'Integration requires {name}' in badge and f'>Requires {name}</span>' in badge, route
+            assert f'/icons/ai-tools/{tool}.svg" alt="" width="16" height="16"' in badge, route
+            assert 'rounded-full' in badge and '</aside>' in badge and '<img' not in heading, route
+            assert f'next=%2Fdocs%2Fai-tools%2F{tool}%2F%23sign-in-with-flowbite' in html, route
+            assert 'id="sign-in-with-flowbite"' in html, route
+            assert 'mcp.typeui.sh' not in markdown, route
     for route in [f'components/{slug}' for slug in COMPONENTS] + [f'forms/{slug}' for slug in FORMS] + [f'typography/{slug}' for slug in TYPOGRAPHY] + [f'plugins/{slug}' for slug in PLUGINS]:
         slug = route.rsplit('/', 1)[-1]
         html = (output / f'{route}/index.html').read_text()
@@ -863,13 +921,14 @@ def main():
             subprocess.run(['hugo', '--destination', str(output)], cwd=project,
                            check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
             routes = [path.relative_to(output) for path in output.rglob('index.md')]
+            routes += [Path('llms.txt'), Path('llms-full.txt')]
             routes += [Path(f'components/{slug}/index.html') for slug in COMPONENTS]
             routes.append(Path('components/forms/index.html'))
             routes += [Path(f'forms/{slug}/index.html') for slug in FORMS]
             routes += [Path(f'typography/{slug}/index.html') for slug in TYPOGRAPHY]
             routes += [Path(f'plugins/{slug}/index.html') for slug in PLUGINS]
             routes.append(Path('plugins/datepicker/index.html'))
-            routes += [Path(f'getting-started/{slug}/index.html') for slug in ['ui-sdk', 'mcp-ui', 'react', 'changelog']]
+            routes += [Path(f'{route}/index.html') for route in [*GUIDES, 'getting-started/changelog']]
 
         def verify():
             if server:

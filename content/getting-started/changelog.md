@@ -8,8 +8,8 @@ release_timeline: true
 
 previous: License
 previousLink: getting-started/license/
-next: UI SDK
-nextLink: getting-started/ui-sdk/
+next: Claude
+nextLink: ai-tools/claude/
 ---
 
 ## Changelog

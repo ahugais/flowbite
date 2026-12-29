@@ -1,9 +1,10 @@
 ---
 layout: docs
 title: Tailwind CSS MCP Server - Flowbite
-description: Get started with the official MCP server for Flowbite to integrate UI components into your AI development workflow from Cursor, Windsurf, Claude and other MCP client providers
+description: Connect your AI coding agent, editor or chat app to the Flowbite MCP server to build consistent interfaces with Tailwind CSS components, UI blocks and design files.
 group: getting-started
 toc: true
+guide_steps: true
 
 previous: TypeScript
 previousLink: getting-started/typescript/
@@ -11,186 +12,111 @@ next: LLM
 nextLink: getting-started/llm/
 ---
 
-MCP (Model-Context-Protocol) is a new way to structure a communication protocol between MCP servers (Flowbite MCP) and MCP clients (ie. Windsurf, Cursor). It enables adding additional context to your AI development workflow by integrating resources and tools specific to your project.
+Connect your AI coding tool to Flowbite once and give it a starting point for the UI changes you make across your project. Describe the feature you need and your agent can consult Flowbite layouts, responsive styles and interaction patterns alongside your existing code.
 
-Flowbite MCP is an open-source server that adds the right amount of context to the LLM providers which improves the quality of UI generation in code - whether it's HTML, React, Svelte, or other frameworks.
+## Connect your account
 
-Additionally, we also developed tools to convert Figma layers to code relevant to your codebase using Flowbite and Tailwind CSS and also other tools such as generating theme files based on branded colors.
+1. Add a remote MCP server named `flowbite` in your AI tool. Choose **Streamable HTTP** and paste the server URL below.
 
-## Install Flowbite MCP
-
-The easiest way to install the Flowbite MCP is using NPX:
-
-{{< code lang="bash" >}}
-npx flowbite-mcp
+   {{< code id="code-mcp-url" lang="text" file="Server URL" icon="file" >}}
+{{< param mcp_server_url >}}
 {{< /code >}}
 
-You can also run `npx flowbite-mcp --help` to show a list of helpful options.
+2. Select **Connect** or **Authenticate**. A browser window opens on Flowbite.
+3. [Sign in to Flowbite](/login/?next=%2Fdocs%2Fgetting-started%2Fmcp%2F%23connect-your-account) or [create an account](/register/?next=%2Fdocs%2Fgetting-started%2Fmcp%2F%23connect-your-account). Complete sign-in in the browser tab your AI tool opened to return to the connection request.
+4. Check the app name and return address. If you recognize the request, select **Allow access** and return to your AI tool.
 
-## Requirements
+Keep your email verification code in the Flowbite sign-in window. To finish a connection, use the browser tab opened by your AI tool.
 
-If you want to use the Figma to code converter tool, you need to get a [personal access token](https://help.figma.com/hc/en-us/articles/8085703771159-Manage-personal-access-tokens) from Figma and set it as an environment variable. Otherwise, Flowbite MCP is specifically built for a project that would use Tailwind CSS, Flowbite and optionally Figma for prototyping.
+## Integration guides
 
-## Configuring MCP client
+Choose the tool you use to build your interface. Each guide includes the connection settings and an example you can adapt to your own project.
 
-An MCP client is a software tool such as Cursor, Windsurf or Claude Code that you use for AI development.
+- **Editors and extensions** — [Cursor](/docs/ai-tools/cursor/), [VS Code](/docs/ai-tools/vscode/), [Windsurf](/docs/ai-tools/windsurf/), [JetBrains](/docs/ai-tools/jetbrains/), [Zed](/docs/ai-tools/zed/), [Cline](/docs/ai-tools/cline/), [Antigravity](/docs/ai-tools/antigravity/), [Z.ai](/docs/ai-tools/z-ai/).
+- **Coding agents and terminals** — [Claude](/docs/ai-tools/claude/), [Codex](/docs/ai-tools/codex/), [Grok Build](/docs/ai-tools/grok-build/), [OpenCode](/docs/ai-tools/opencode/), [GitHub Copilot](/docs/ai-tools/github-copilot/), [Mistral](/docs/ai-tools/mistral/), [Qwen](/docs/ai-tools/qwen/), [Amp](/docs/ai-tools/amp/), [Goose](/docs/ai-tools/goose/).
+- **Agent frameworks and assistants** — [Hermes](/docs/ai-tools/hermes/), [OpenClaw](/docs/ai-tools/openclaw/), [Eve](/docs/ai-tools/eve/).
+- **Web app builders** — [Lovable](/docs/ai-tools/lovable/), [Replit](/docs/ai-tools/replit/), [v0](/docs/ai-tools/v0/).
 
-Most of these tools supports MCP servers out of the box and you need to update a JSON file that contains the configuration for the MCP servers.
+### Browser sign-in for hosted tools
 
-### Cursor
+Some hosted tools send you back to their own website after you sign in. Flowbite must recognize that exact return address. If you see `invalid_redirect_uri`, use a local client such as [OpenCode](/docs/ai-tools/opencode/) and [contact us](/contact/) with the app name and callback domain. Keep the full authorization URL, codes and tokens private.
 
-[![Install MCP Server](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/en-US/install-mcp?name=flowbite&config=eyJlbnYiOnsiRklHTUFfQUNDRVNTX1RPS0VOIjoiWU9VUl9QRVJTT05BTF9GSUdNQV9BQ0NFU1NfVE9LRU4ifSwiY29tbWFuZCI6Im5weCAteSBmbG93Yml0ZS1tY3AifQ%3D%3D)
+## Claude
 
-Cursor is one of the most popular IDEs for AI development for software engineers and web development. 
+Add Flowbite in Claude Code and use `/mcp` to authenticate. [Follow the Claude guide](/docs/ai-tools/claude/).
 
-To set up Flowbite MCP with Cursor, open the `mcp.json` and add the following configuration:
+{{< code id="code-mcp-claude" lang="bash" >}}
+claude mcp add --transport http flowbite {{< param mcp_server_url >}}
+{{< /code >}}
 
-{{< code lang="javascript" icon="file" file="mcp.json" >}}
+## Codex
+
+Register the URL in the Codex CLI. If the browser doesn’t open, run `codex mcp login flowbite`. [Follow the Codex guide](/docs/ai-tools/codex/).
+
+{{< code id="code-mcp-codex" lang="bash" >}}
+codex mcp add flowbite --url {{< param mcp_server_url >}}
+{{< /code >}}
+
+## Grok Build
+
+Add Flowbite to your personal MCP configuration, then connect from **Customize**. [Follow the Grok Build guide](/docs/ai-tools/grok-build/).
+
+{{< code id="code-mcp-grok" lang="json" icon="file" file="mcp.json" >}}
 {
   "mcpServers": {
-    "flowbite": {
-      "command": "npx",
-      "args": ["-y", "flowbite-mcp"],
-      "env": {
-        "FIGMA_ACCESS_TOKEN": "YOUR_PERSONAL_FIGMA_ACCESS_TOKEN"
-      }
-    }
+    "flowbite": { "url": "{{< param mcp_server_url >}}" }
   }
 }
 {{< /code >}}
 
-### Windsurf
+## Antigravity
 
-Windsurf is the second most popular IDE for AI development and the configuration is similar to Cursor. 
+Use the server manager to add the URL and authenticate in the browser. [Follow the Antigravity guide](/docs/ai-tools/antigravity/).
 
-Update the `mcp_config.json` file with the following configuration:
-
-{{< code lang="javascript" icon="file" file="mcp_config.json" >}}
+{{< code id="code-mcp-antigravity" lang="json" icon="file" file="mcp_config.json" >}}
 {
   "mcpServers": {
-    "flowbite": {
-      "command": "npx",
-      "args": ["-y", "flowbite-mcp"],
-      "env": {
-        "FIGMA_ACCESS_TOKEN": "YOUR_PERSONAL_FIGMA_ACCESS_TOKEN"
-      }
-    }
+    "flowbite": { "serverUrl": "{{< param mcp_server_url >}}" }
   }
 }
 {{< /code >}}
 
-### Claude Code
+## Use Flowbite as project context
 
-To install Flowbite MCP in Claude Desktop you need to configure the `claude_desktop_config.json` file:
+Add a short instruction to your project so your agent knows when to consult Flowbite. If your tool only supports chat, include the instruction in your first message.
 
-{{< code lang="javascript" icon="file" file="mcp_config.json" >}}
-{
-  "mcpServers": {
-    "flowbite": {
-      "command": "npx",
-      "args": ["-y", "flowbite-mcp"],
-      "env": {
-        "FIGMA_ACCESS_TOKEN": "YOUR_PERSONAL_FIGMA_ACCESS_TOKEN"
-      }
-    }
-  }
-}
-{{< /code >}}
+{{< prompt >}}
+When building or changing a user interface, use Flowbite MCP to check relevant layouts and interaction patterns. Adapt them to our existing components, theme and accessibility requirements.
+{{< /prompt >}}
 
-If you'd like to request a new integration or have any questions, please open an issue on our [GitHub repository](https://github.com/themesberg/flowbite-mcp).
+You can now ask for a change in plain language. The agent can look up examples as needed.
 
-## Flowbite MCP tools
+{{< prompt >}}
+Make the search filters easier to use on mobile.
+{{< /prompt >}}
 
-Use the tools from Flowbite MCP to enhance your AI development workflow.
+## Try a block
 
-### Convert Figma to code
+To use a particular section, include its title or a link from [Flowbite Blocks](/blocks/) in your request.
 
-With Flowbite MCP you can now convert [Figma layers](https://flowbite.com/figma/) to code by prompting any AI provider. 
+{{< prompt >}}
+Use the Flowbite “Hero section with search bar” as a reference for our homepage. Keep the existing search handler and show me which image files I need locally.
+{{< /prompt >}}
 
-Currently, we recommend either Gemini 3, GPT 5 or Sonnet 4.5 for the highest quality code conversions and based on the complexity of the designs, you need to follow up with "reparation prompts".
+## Available tools
 
-Here's a prompt example that you can use to convert Figma design to code:
+- `get_account` checks which account is connected. Only request this in a private conversation because the response can include your name and email address.
+- `search_blocks` finds accessible blocks by title, section or category. Use the returned ID to select a block.
+- `get_block` reads one file at a time. Choose edition `v5` or `v3` and request `html`, `css`, `js`, or `head` when available. Pass `nextOffset` as `offset` to continue a long file.
+- `list_assets` lists the products and release versions covered by your license.
+- `get_asset` retrieves a private download link for a release you select. Confirm the version before approving the request and keep the link private.
 
-{{< code lang="html" file="Chat interface" >}}
-use flowbite mcp to convert this figma <FIGMA_NODE_LINK> to code
-{{< /code >}}
+## Usage limits
 
-Note: to get the node link from Figma, all you need to do is:
+Each [Flowbite Pro](/pro/) account has **1,000 tool calls per calendar month**, shared across all connected apps. Usage resets on the first day of each month at midnight UTC. Each authorized tool request counts, including follow-up pages, file chunks and requests for unavailable items. Connecting and listing tool definitions are free.
 
-1. Select the Figma layer in your project
-2. Right click and select `Copy/paste as`
-3. Select `Copy link to selection`
+Developer accounts have access to licensed block source and product files. Designer accounts have access to free blocks and licensed design files. The server checks your current license on each call.
 
-We recommend using the offical [Flowbite Design System](https://flowbite.com/figma/) as a solid foundation for your UI generation.
+## Manage connections
 
-### Generate theme file
-
-Since we released [theming support](https://flowbite.com/docs/customize/theming/) for Flowbite by providing a better way to customize UI using variables we also built a tool in Flowbite MCP to generate a theme file based on a brand color and a general description of the UI that you'd like to use in your project.
-
-Here's a prompt example that you can use:
-
-{{< code lang="html" file="Chat interface" >}}
-use flowbite mcp to generate a theme file using the "#0000FF" brand color
-and create a professional, enterprise, clean looking UI (ie. Jira, Facebook)
-{{< /code >}}
-
-## Local development
-
-If you'd like to extend Flowbite MCP or contribute to the project, you can run it locally as a server.
-
-We recommend cloning the repository from GitHub, installing the dependencies, building and then running the server.
-
-Using the native MCP inspector tool can also be a great way to debug and test the server.
-
-{{< code lang="bash" >}}
-# Clone the repository
-git clone https://github.com/themesberg/flowbite-mcp.git
-cd flowbite-mcp
-
-# Install dependencies
-npm install
-
-# Build the project
-npm run build
-
-# Run in stdio mode (for Claude Desktop, Cursor)
-npm start
-
-# Run inspector
-npm run start inspector
-{{< /code >}}
-
-### Transport modes
-
-Flowbite MCP supports both stdio and http transport modes if you want to run it locally as a server.
-
-Use the `--mode` option to set either `http` or `stdio` transport mode.
-
-{{< code lang="bash" >}}
-# Run in HTTP server mode for production
-npx flowbite-mcp --mode http --port 3000
-{{< /code >}}
-
-Additionally, you can also set the `--port` option to choose a different port for the HTTP server.
-
-### Docker configuration
-
-Flowbite MCP also has a Docker configuration file that you can use to run it as a container.
-
-{{< code lang="bash" >}}
-# Build and run with Docker Compose (recommended)
-docker-compose up -d
-
-# Check health
-curl http://localhost:3000/health
-
-# View logs
-docker-compose logs -f
-
-# Stop
-docker-compose down
-{{< /code >}}
-
-## Contributing
-
-[Flowbite MCP](https://github.com/themesberg/flowbite-mcp) is open-source under the MIT license and contributions are more than welcome to the project.
+Open [MCP Settings](/dashboard/mcp-settings/) to see your daily activity, check your monthly total and revoke access for a connected app. You can connect up to five apps. Access expires after 90 days. Reconnecting keeps your current monthly usage.

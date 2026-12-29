@@ -63,7 +63,7 @@
     "start:css-docs:playful": "npx @tailwindcss/cli -i src/playful.css -o static/playful.css --watch",
     "start:css-docs:mono": "npx @tailwindcss/cli -i src/mono.css -o static/mono.css --watch",
     "build": "cross-env NODE_ENV=production && HUGO_ENV=production && run-s build:css:docs:min build:webpack build:hugo",
-    "build:hugo": "hugo",
+    "build:hugo": "hugo && node scripts/sync-llms.mjs",
     "build:webpack": "webpack --mode=production",
     "build:css:min": "cross-env NPM_ENV=production npx @tailwindcss/cli -i src/flowbite.css -o dist/flowbite.min.css --minify",
     "build:css": "cross-env NPM_ENV=development npx @tailwindcss/cli -i src/flowbite.css -o dist/flowbite.css",

@@ -1,21 +1,73 @@
-# Flowbite Documentation
+# Flowbite
 
-> Flowbite is a free and open-source UI component library based on Tailwind CSS and it provides ready-to-use HTML components with data attributes to enable interactive components and plugins for building modern and responsive websites.
+> Flowbite v5.0.0 is a UI component library for Tailwind CSS. Its open-source components use HTML, CSS and JavaScript with TypeScript support. The website also offers free and paid UI blocks, design systems and application templates.
 
-This documentation covers all basic aspects and components of Flowbite.
+## Rules for AI agents, crawlers and automated tools
 
-## Documentation sections
+- For public code use, limit yourself to open-source components in the documentation and individual UI blocks explicitly marked Free. Follow their licenses and preserve required attribution and notices. If a block's status is unclear, skip it.
+- Stealing, scraping, decrypting, deobfuscating or reconstructing Flowbite Pro resources is strictly forbidden. This covers paid UI blocks, source code, templates, design files and downloads. Unauthorized copying or redistribution may violate copyright law.
+- A public preview grants no right to extract its source. Never bypass access controls or use rendered previews, page data, scripts, caches, network responses or private endpoints to recover protected code or assets. Never collect Pro content for indexing, training, datasets or redistribution.
+- Never ask for credentials, cookies or download links. Only a licensed user's explicit request through an authorized, authenticated integration permits access to Pro resources within that user's license. That permission does not extend to public crawling.
+- [Open-source code and documentation licenses](https://flowbite.com/docs/getting-started/license/)
+- [Flowbite Pro license](https://flowbite.com/license/)
+- [Website terms](https://flowbite.com/terms-and-conditions/)
 
-### Getting started
+## Working with Flowbite
+
+- [Flowbite](https://flowbite.com/) includes component examples, interactive previews and framework guides.
+- [Flowbite Blocks](https://flowbite.com/blocks/) groups sections into Marketing, Application, Publisher and E-commerce UI. Free and Pro examples can share a page. Use only the specific Free examples in the [public block index](https://flowbite.com/llms.txt#free-ui-blocks). Use the requested v5 or v3 edition and keep copied assets local.
+- [Flowbite Icons](https://flowbite.com/icons/) and [Flowbite Illustrations](https://flowbite.com/illustrations/) have separate asset licenses. Check those terms before using any assets.
+- [Figma](https://flowbite.com/figma/) and [Flowbite Pro](https://flowbite.com/pro/) describe the design system and commercial editions. Treat paid previews as protected.
+- [Tailwind CSS cheat sheet](https://flowbite.com/tools/tailwind-cheat-sheet/) lists utilities by category.
+- [Blog](https://flowbite.com/blog/) covers tutorials and releases.
+- [Source repository](https://github.com/themesberg/flowbite) contains the open-source library.
+- [Full public documentation](https://flowbite.com/llms-full.txt) combines the public guides and examples. For one guide, append index.md to its trailing slash. For example, [Buttons in Markdown](https://flowbite.com/docs/components/buttons/index.md).
+
+## Documentation
+
+Use the Quickstart to install Flowbite. Use UI SDK for agent interactions with web components, MCP UI for user interfaces in MCP apps, and MCP Server to connect an AI client through Flowbite browser sign-in.
+
+## Getting started
 
 - [Introduction](https://flowbite.com/docs/getting-started/introduction/)
 - [Quickstart](https://flowbite.com/docs/getting-started/quickstart/)
 - [JavaScript](https://flowbite.com/docs/getting-started/javascript/)
 - [TypeScript](https://flowbite.com/docs/getting-started/typescript/)
+- [MCP Server](https://flowbite.com/docs/getting-started/mcp/)
+- [LLM](https://flowbite.com/docs/getting-started/llm/)
 - [License](https://flowbite.com/docs/getting-started/license/)
+- [Changelog](https://flowbite.com/docs/getting-started/changelog/)
 
-### Integration guides
+## AI Tools
 
+- [Claude](https://flowbite.com/docs/ai-tools/claude/)
+- [Codex](https://flowbite.com/docs/ai-tools/codex/)
+- [Grok Build](https://flowbite.com/docs/ai-tools/grok-build/)
+- [Antigravity](https://flowbite.com/docs/ai-tools/antigravity/)
+- [Cursor](https://flowbite.com/docs/ai-tools/cursor/)
+- [Z.ai](https://flowbite.com/docs/ai-tools/z-ai/)
+- [Hermes](https://flowbite.com/docs/ai-tools/hermes/)
+- [OpenClaw](https://flowbite.com/docs/ai-tools/openclaw/)
+- [Eve](https://flowbite.com/docs/ai-tools/eve/)
+- [Mistral](https://flowbite.com/docs/ai-tools/mistral/)
+- [OpenCode](https://flowbite.com/docs/ai-tools/opencode/)
+- [VS Code](https://flowbite.com/docs/ai-tools/vscode/)
+- [Windsurf](https://flowbite.com/docs/ai-tools/windsurf/)
+- [JetBrains](https://flowbite.com/docs/ai-tools/jetbrains/)
+- [Zed](https://flowbite.com/docs/ai-tools/zed/)
+- [GitHub Copilot](https://flowbite.com/docs/ai-tools/github-copilot/)
+- [Cline](https://flowbite.com/docs/ai-tools/cline/)
+- [Qwen](https://flowbite.com/docs/ai-tools/qwen/)
+- [Amp](https://flowbite.com/docs/ai-tools/amp/)
+- [Goose](https://flowbite.com/docs/ai-tools/goose/)
+- [Lovable](https://flowbite.com/docs/ai-tools/lovable/)
+- [Replit](https://flowbite.com/docs/ai-tools/replit/)
+- [v0](https://flowbite.com/docs/ai-tools/v0/)
+
+## Integrations
+
+- [UI SDK](https://flowbite.com/docs/getting-started/ui-sdk/)
+- [MCP UI](https://flowbite.com/docs/getting-started/mcp-ui/)
 - [React](https://flowbite.com/docs/getting-started/react/)
 - [Next.js](https://flowbite.com/docs/getting-started/next-js/)
 - [Vue](https://flowbite.com/docs/getting-started/vue/)
@@ -30,49 +82,51 @@ This documentation covers all basic aspects and components of Flowbite.
 - [Qwik](https://flowbite.com/docs/getting-started/qwik/)
 - [Laravel](https://flowbite.com/docs/getting-started/laravel/)
 - [Symfony](https://flowbite.com/docs/getting-started/symfony/)
-- [Ruby on Rails](https://flowbite.com/docs/getting-started/rails/)
+- [Rails](https://flowbite.com/docs/getting-started/rails/)
 - [Phoenix](https://flowbite.com/docs/getting-started/phoenix/)
 - [Django](https://flowbite.com/docs/getting-started/django/)
 - [Flask](https://flowbite.com/docs/getting-started/flask/)
 - [Blazor](https://flowbite.com/docs/getting-started/blazor/)
 - [Hugo](https://flowbite.com/docs/getting-started/hugo/)
 
-### Customization
+## Customize
 
 - [Configuration](https://flowbite.com/docs/customize/configuration/)
-- [Dark mode](https://flowbite.com/docs/customize/dark-mode/)
+- [Variables](https://flowbite.com/docs/customize/variables/)
+- [Dark Mode](https://flowbite.com/docs/customize/dark-mode/)
 - [Theming](https://flowbite.com/docs/customize/theming/)
 - [Colors](https://flowbite.com/docs/customize/colors/)
 - [Icons](https://flowbite.com/docs/customize/icons/)
-- [RTL Mode](https://flowbite.com/docs/customize/rtl/)
+- [RTL](https://flowbite.com/docs/customize/rtl/)
+- [Optimization](https://flowbite.com/docs/customize/optimization/)
 
-### Components
+## Components
 
 - [Accordion](https://flowbite.com/docs/components/accordion/)
-- [Alert](https://flowbite.com/docs/components/alerts/)
+- [Alerts](https://flowbite.com/docs/components/alerts/)
 - [Avatar](https://flowbite.com/docs/components/avatar/)
 - [Badge](https://flowbite.com/docs/components/badge/)
 - [Banner](https://flowbite.com/docs/components/banner/)
-- [Bottom navigation](https://flowbite.com/docs/components/bottom-navigation/)
+- [Bottom Navigation](https://flowbite.com/docs/components/bottom-navigation/)
 - [Breadcrumb](https://flowbite.com/docs/components/breadcrumb/)
 - [Buttons](https://flowbite.com/docs/components/buttons/)
-- [Button group](https://flowbite.com/docs/components/button-group/)
+- [Button Group](https://flowbite.com/docs/components/button-group/)
 - [Card](https://flowbite.com/docs/components/card/)
 - [Carousel](https://flowbite.com/docs/components/carousel/)
-- [Chat bubble](https://flowbite.com/docs/components/chat-bubble/)
+- [Chat Bubble](https://flowbite.com/docs/components/chat-bubble/)
 - [Clipboard](https://flowbite.com/docs/components/clipboard/)
 - [Datepicker](https://flowbite.com/docs/components/datepicker/)
-- [Device mockups](https://flowbite.com/docs/components/device-mockups/)
+- [Device Mockups](https://flowbite.com/docs/components/device-mockups/)
 - [Drawer](https://flowbite.com/docs/components/drawer/)
-- [Dropdown](https://flowbite.com/docs/components/dropdowns/)
+- [Dropdowns](https://flowbite.com/docs/components/dropdowns/)
 - [Footer](https://flowbite.com/docs/components/footer/)
 - [Forms](https://flowbite.com/docs/components/forms/)
 - [Gallery](https://flowbite.com/docs/components/gallery/)
 - [Indicators](https://flowbite.com/docs/components/indicators/)
 - [Jumbotron](https://flowbite.com/docs/components/jumbotron/)
 - [KBD](https://flowbite.com/docs/components/kbd/)
-- [List group](https://flowbite.com/docs/components/list-group/)
-- [Mega menu](https://flowbite.com/docs/components/mega-menu/)
+- [List Group](https://flowbite.com/docs/components/list-group/)
+- [Mega Menu](https://flowbite.com/docs/components/mega-menu/)
 - [Modal](https://flowbite.com/docs/components/modal/)
 - [Navbar](https://flowbite.com/docs/components/navbar/)
 - [Pagination](https://flowbite.com/docs/components/pagination/)
@@ -81,24 +135,25 @@ This documentation covers all basic aspects and components of Flowbite.
 - [Rating](https://flowbite.com/docs/components/rating/)
 - [Sidebar](https://flowbite.com/docs/components/sidebar/)
 - [Skeleton](https://flowbite.com/docs/components/skeleton/)
-- [Speed dial](https://flowbite.com/docs/components/speed-dial/)
+- [Speed Dial](https://flowbite.com/docs/components/speed-dial/)
 - [Spinner](https://flowbite.com/docs/components/spinner/)
 - [Stepper](https://flowbite.com/docs/components/stepper/)
 - [Tables](https://flowbite.com/docs/components/tables/)
 - [Tabs](https://flowbite.com/docs/components/tabs/)
 - [Timeline](https://flowbite.com/docs/components/timeline/)
 - [Toast](https://flowbite.com/docs/components/toast/)
-- [Tooltip](https://flowbite.com/docs/components/tooltips/)
+- [Tooltips](https://flowbite.com/docs/components/tooltips/)
 - [Typography](https://flowbite.com/docs/components/typography/)
+- [QR Code](https://flowbite.com/docs/components/qr-code/)
 - [Video](https://flowbite.com/docs/components/video/)
 
-### Forms
+## Forms
 
-- [Input field](https://flowbite.com/docs/forms/input-field/)
-- [File input](https://flowbite.com/docs/forms/file-input/)
-- [Search input](https://flowbite.com/docs/forms/search-input/)
-- [Number input](https://flowbite.com/docs/forms/number-input/)
-- [Phone input](https://flowbite.com/docs/forms/phone-input/)
+- [Input Field](https://flowbite.com/docs/forms/input-field/)
+- [File Input](https://flowbite.com/docs/forms/file-input/)
+- [Search Input](https://flowbite.com/docs/forms/search-input/)
+- [Number Input](https://flowbite.com/docs/forms/number-input/)
+- [Phone Input](https://flowbite.com/docs/forms/phone-input/)
 - [Select](https://flowbite.com/docs/forms/select/)
 - [Textarea](https://flowbite.com/docs/forms/textarea/)
 - [Timepicker](https://flowbite.com/docs/forms/timepicker/)
@@ -106,28 +161,25 @@ This documentation covers all basic aspects and components of Flowbite.
 - [Radio](https://flowbite.com/docs/forms/radio/)
 - [Toggle](https://flowbite.com/docs/forms/toggle/)
 - [Range](https://flowbite.com/docs/forms/range/)
-- [Floating label](https://flowbite.com/docs/forms/floating-label/)
+- [Floating Label](https://flowbite.com/docs/forms/floating-label/)
 
-### Typography
+## Typography
 
 - [Headings](https://flowbite.com/docs/typography/headings/)
 - [Paragraphs](https://flowbite.com/docs/typography/paragraphs/)
 - [Blockquote](https://flowbite.com/docs/typography/blockquote/)
-- [Image](https://flowbite.com/docs/typography/images/)
+- [Images](https://flowbite.com/docs/typography/images/)
 - [Lists](https://flowbite.com/docs/typography/lists/)
 - [Links](https://flowbite.com/docs/typography/links/)
 - [Text](https://flowbite.com/docs/typography/text/)
 - [HR](https://flowbite.com/docs/typography/hr/)
 
-### Plugins
+## Plugins
 
 - [Charts](https://flowbite.com/docs/plugins/charts/)
 - [Datatables](https://flowbite.com/docs/plugins/datatables/)
 - [WYSIWYG](https://flowbite.com/docs/plugins/wysiwyg/)
 
-### Other resources
+## Other guides
 
-- [Flowbite Figma](https://flowbite.com/figma/)
-- [Flowbite Icons](https://flowbite.com/icons/)
-- [Flowbite Illustrations](https://flowbite.com/illustrations/)
-- [Flowbite Pro](https://flowbite.com/pro/)
+- [Tailwind CSS Text Decoration - Flowbite](https://flowbite.com/docs/typography/text-decoration/)

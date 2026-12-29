@@ -31,8 +31,10 @@
                 {{- $href := printf "/docs/%s/%s/" $group_slug $doc_slug }}
                 <li>
                   <a href="{{ $href }}" data-sidebar-item class="py-2 transition-colors duration-200 relative flex items-center flex-wrap font-medium hover:text-heading text-body {{ if $is_active }} !text-fg-brand hover:!text-fg-brand-strong{{ end }}"{{ if $is_active }} aria-current="page"{{ end }}>
-                    {{- with $group.icons -}}
-                      {{- with resources.Get (printf "icons/%s/%s.svg" . $doc_slug) -}}
+                    {{- if eq $group.icons "ai-tools" -}}
+                      <span class="me-2.5">{{ partial "ai-tool-logo.html" (dict "tool" $doc_slug "size" 16) }}</span>
+                    {{- else if $group.icons -}}
+                      {{- with resources.Get (printf "icons/%s/%s.svg" $group.icons $doc_slug) -}}
                         <span class="inline-flex items-center justify-center w-4 h-4 me-2.5 shrink-0 text-heading" aria-hidden="true">{{ .Content | safeHTML }}</span>
                       {{- end -}}
                     {{- end -}}

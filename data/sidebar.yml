@@ -11,6 +11,36 @@
     - title: License
     - title: Changelog
 
+- title: AI Tools
+  slug: ai-tools
+  icons: ai-tools
+  pages:
+    - title: Claude
+    - title: Codex
+    - title: Grok Build
+    - title: Antigravity
+    - title: Cursor
+    - title: Z.ai
+      slug: z-ai
+    - title: Hermes
+    - title: OpenClaw
+    - title: Eve
+    - title: Mistral
+    - title: OpenCode
+    - title: VS Code
+      slug: vscode
+    - title: Windsurf
+    - title: JetBrains
+    - title: Zed
+    - title: GitHub Copilot
+    - title: Cline
+    - title: Qwen
+    - title: Amp
+    - title: Goose
+    - title: Lovable
+    - title: Replit
+    - title: v0
+
 - title: Integrations
   slug: getting-started
   icons: integrations

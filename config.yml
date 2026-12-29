@@ -14,6 +14,7 @@ security:
 
 params:
   homepage: "https://flowbite.com"
+  mcp_server_url: "https://mcp.flowbite.com/mcp"
   current_version: 5.0.0
   docs_version: "v5.0.0"
   authors: Flowbite
@@ -38,9 +39,20 @@ metaDataFormat:         "yaml"
 disableKinds:           ["404", "taxonomy", "RSS"]
 
 outputs:
+  home: ["HTML", "LLMS", "LLMSFull"]
   page: ["HTML", "Markdown"]
 
 outputFormats:
+  LLMS:
+    mediaType: text/plain
+    baseName: llms
+    isPlainText: true
+    notAlternative: true
+  LLMSFull:
+    mediaType: text/plain
+    baseName: llms-full
+    isPlainText: true
+    notAlternative: true
   Markdown:
     mediaType: text/markdown
     baseName: index

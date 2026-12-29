@@ -1,0 +1,66 @@
+#mainContent .docs-prompt {
+  display: flex;
+  align-items: flex-start;
+  gap: .75rem;
+  margin-block: 1rem 1.5rem;
+}
+.docs-prompt-avatar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--color-neutral-quaternary);
+  color: var(--color-body);
+}
+.docs-prompt-avatar img {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  object-fit: cover;
+}
+.docs-prompt-avatar[data-initial] {
+  background: var(--color-brand-softer);
+  color: var(--color-fg-brand-strong);
+  font-size: .875rem;
+  font-weight: 600;
+}
+.docs-prompt-message {
+  display: flex;
+  gap: .75rem;
+  min-width: 0;
+  align-items: flex-start;
+  padding: .75rem 1rem;
+  border-radius: 1rem;
+  border-start-start-radius: .375rem;
+  background: var(--color-neutral-tertiary-soft);
+  color: var(--color-heading);
+  font-size: .9375rem;
+  line-height: 1.5rem;
+  overflow-wrap: anywhere;
+}
+.docs-prompt [data-prompt-text] { white-space: pre-wrap; }
+.docs-prompt-message button:not([hidden]) {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  margin-block: -.375rem;
+  margin-inline-end: -.625rem;
+  border-radius: var(--radius-base);
+  color: var(--color-body);
+  cursor: pointer;
+}
+.docs-prompt-message button:hover {
+  background: var(--color-neutral-primary);
+  color: var(--color-heading);
+}
+.docs-prompt-message button:focus-visible {
+  outline: 2px solid var(--color-brand);
+}
+.docs-prompt svg { width: 1.125rem; height: 1.125rem; }
+.docs-prompt button:not([data-copied]) svg > path,
+.docs-prompt button[data-copied] svg > g { display: none; }
+.docs-prompt button[data-copied] svg { color: var(--color-fg-success); }
