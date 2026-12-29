@@ -349,4 +349,4 @@ Learn how to <a href="{{< ref "getting-started/flask" >}}">install Tailwind CSS 
 
 ## Github repository
 
-The source files are also available to be cloned or downloaded from the official <a href="https://github.com/themesberg/flowbite">FlowBite Github repository</a>. Don't forget to give it a star if you appreciate the project.
+The source files are also available to be cloned or downloaded from the official <a href="https://github.com/bergside/flowbite">FlowBite Github repository</a>. Don't forget to give it a star if you appreciate the project.

@@ -20,7 +20,7 @@
 - [Figma](https://flowbite.com/figma/) and [Flowbite Pro](https://flowbite.com/pro/) describe the design system and commercial editions. Treat paid previews as protected.
 - [Tailwind CSS cheat sheet](https://flowbite.com/tools/tailwind-cheat-sheet/) lists utilities by category.
 - [Blog](https://flowbite.com/blog/) covers tutorials and releases.
-- [Source repository](https://github.com/themesberg/flowbite) contains the open-source library.
+- [Source repository](https://github.com/bergside/flowbite) contains the open-source library.
 - [Full public documentation](https://flowbite.com/llms-full.txt) combines the public guides and examples. For one guide, append index.md to its trailing slash. For example, [Buttons in Markdown](https://flowbite.com/docs/components/buttons/index.md).
 
 ## Documentation

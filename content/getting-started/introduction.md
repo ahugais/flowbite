@@ -70,7 +70,7 @@ Choose your stack to see where to install Flowbite, how to load its styles and h
 - [Customize your theme](/docs/customize/theming/) and set up [dark mode](/docs/customize/dark-mode/).
 - Browse [Flowbite Illustrations](/illustrations/) or learn about [design fundamentals](https://www.enhanceui.com/?ref=flowbite-introduction).
 - Upgrading an existing project? See the [Tailwind CSS migration guide](/docs/getting-started/quickstart/#tailwind-css-v3-to-v4).
-- Read the [open-source license](/docs/getting-started/license/) and [contribute on GitHub](https://github.com/themesberg/flowbite).
+- Read the [open-source license](/docs/getting-started/license/) and [contribute on GitHub](https://github.com/bergside/flowbite).
 - Join the [Discord community](https://discord.gg/4eeurUVvTy), watch [Flowbite on YouTube](https://www.youtube.com/channel/UC_Ms4V2kYDsh7F_CSsHyQ6A) or [work with us](/work-with-us/).
 
 Flowbite was created by [Zoltán Szőgyényi](https://twitter.com/zoltanszogyenyi) and [Robert Tanislav](https://twitter.com/RobertTanislav).

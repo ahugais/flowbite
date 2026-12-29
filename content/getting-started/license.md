@@ -17,7 +17,7 @@ The Flowbite name and logos are trademarks of Bergside Inc. Learn more about the
 
 ## Released code
 
-The released code is licensed under the [MIT license](https://github.com/themesberg/flowbite/blob/main/README.md).
+The released code is licensed under the [MIT license](https://github.com/bergside/flowbite/blob/main/README.md).
 
 Copyright (c) Themesberg (Bergside Inc.)
 

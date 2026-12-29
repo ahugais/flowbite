@@ -183,7 +183,7 @@ try {
         source: `
         globalThis.__UI_SDK_STRICT__ = true;
         const fetchOriginal = window.fetch;
-        window.fetch = (url, options) => String(url).startsWith('https://api.github.com/repos/themesberg/flowbite')
+        window.fetch = (url, options) => String(url).startsWith('https://api.github.com/repos/bergside/flowbite')
             ? Promise.resolve(new Response(JSON.stringify({stargazers_count:9500}), {headers:{'Content-Type':'application/json'}}))
             : fetchOriginal(url, options);
     `,

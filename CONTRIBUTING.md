@@ -13,7 +13,7 @@ If you are interested in making a code contribution and would like to learn more
 
 Never made an open source contribution before? Wondering how contributions work in the in our project? Here's a quick rundown!
 
-1. [Find an issue](https://github.com/themesberg/flowbite/issues) that you are interested in addressing or a feature that you would like to add.
+1. [Find an issue](https://github.com/bergside/flowbite/issues) that you are interested in addressing or a feature that you would like to add.
 2. Fork the repository associated with the issue to your local GitHub organization. This means that you will have a copy of the repository under `your-GitHub-username/repository-name`.
 3. Clone the repository to your local machine using `git clone https://github.com/github-username/repository-name.git`.
 4. Create a new branch for your fix using `git checkout -b branch-name-here`.

@@ -33,10 +33,21 @@ for (const file of [
 ]) {
     cpSync(join(root, file), join(destination, file));
 }
-const read = (file) => readFileSync(join(destination, file), 'utf8');
+// The pinned commit predates the repository transfer. Preserve separate
+// repositories such as flowbite-react when refreshing the archive's links.
+const repository = 'bergside/flowbite';
+const read = (file) =>
+    readFileSync(join(destination, file), 'utf8').replace(
+        /\bthemesberg\/flowbite(?![\w-])/g,
+        repository
+    );
 const write = (file, value) => writeFileSync(join(destination, file), value);
 const json = (file, value) =>
     write(file, `${JSON.stringify(value, null, 2)}\n`);
+
+for (const file of ['README.md', 'CONTRIBUTING.md', 'llms-full.txt', 'src/docs.js']) {
+    write(file, read(file));
+}
 
 // Only the version menu changes in the archived navbar.
 const navbar = read('layouts/_partials/navbar.html');
@@ -73,8 +84,8 @@ const updateDocs = (directory) => {
                 );
                 // Editing an archive example should open its frozen source.
                 content = content.replaceAll(
-                    'github.com/themesberg/flowbite/tree/main/',
-                    `github.com/themesberg/flowbite/tree/${source}/`
+                    `github.com/${repository}/tree/main/`,
+                    `github.com/${repository}/tree/${source}/`
                 );
                 // Serve the frozen archive here while identifying the main
                 // documentation URL as canonical, including alias pages.
@@ -121,7 +132,7 @@ pkg.scripts['build:archive:root'] = 'node scripts/finalize-archive.mjs';
 json('package.json', pkg);
 json('package-lock.json', lock);
 json('archive-source.json', {
-    repository: 'https://github.com/themesberg/flowbite',
+    repository: `https://github.com/${repository}`,
     version: '4.0.2',
     sourceDescription: 'Last main commit before UI SDK work',
     commit: source,
