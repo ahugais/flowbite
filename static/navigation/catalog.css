@@ -187,19 +187,22 @@
 .footer-metrics {
   display: flex;
   flex-wrap: wrap;
+  max-width: 24rem;
   gap: .5rem;
   margin-top: 1rem;
 }
 .footer-metrics a {
   display: inline-flex;
+  flex: 1 0 auto;
   align-items: center;
+  justify-content: space-between;
   background: var(--color-neutral-primary-soft);
   border: 1px solid var(--color-default);
   border-radius: var(--radius-base);
   box-shadow: var(--shadow-xs);
   color: var(--color-body);
-  font-size: .75rem;
-  line-height: 1rem;
+  font-size: .875rem;
+  line-height: 1.25rem;
   font-weight: 500;
   white-space: nowrap;
 }
@@ -209,11 +212,14 @@
   display: inline-flex;
   align-items: center;
   gap: .375rem;
-  padding: .375rem .5rem;
+  padding: .5rem;
 }
-.footer-metrics a > span:first-child { color: var(--color-heading); }
-.footer-metrics a > span:last-child { border-inline-start: 1px solid var(--color-default); }
-.footer-metrics svg { width: 1.5rem; height: 1rem; }
+.footer-metrics a > span:last-child {
+  border-inline-start: 1px solid var(--color-default);
+  color: var(--color-heading);
+  font-weight: 600;
+}
+.footer-metrics svg { width: 1.75rem; height: 1.25rem; }
 .dark .footer-metrics img { filter: invert(1); }
 @media (min-width: 48rem) {
   .footer-navigation {
