@@ -12,4 +12,13 @@
     {{- end -}}
   {{- end -}}
 {{- end -}}
+{{- with .slugs -}}
+  {{- $selected := slice -}}
+  {{- range split . " " -}}
+    {{- $matches := where $links "icon" . -}}
+    {{- if not $matches }}{{ errorf "Unknown guide %q in %s" . $.page.RelPermalink }}{{ end -}}
+    {{- $selected = $selected | append $matches -}}
+  {{- end -}}
+  {{- $links = $selected -}}
+{{- end -}}
 {{- return $links -}}

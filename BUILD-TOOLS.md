@@ -16,4 +16,6 @@ Run `yarn build` to build the documentation, including its CSS, JavaScript, imag
 
 Update the package version, lockfile, documentation version, and changelog together. Run `npm run build:npm` to generate the CommonJS and ES module files, TypeScript declarations, and browser bundles.
 
+To rebuild just the package styles, run `npm run build:css` and `npm run build:css:min`. Both commands collect classes from component source files, `safelist.txt`, and the original component examples. The docs build handles example background images separately. Run `node --test tests/npm-package.mjs` after the full build to verify both CSS imports and the other package entry points.
+
 Run `npm pack --dry-run` to review the package contents before publishing. The documentation and its UI SDK preview bundles are not part of the npm package. After reviewing and testing the release, use `npm publish` to publish it.

@@ -81,8 +81,15 @@ def check_output(project, output):
     mcp = (output / 'getting-started/mcp/index.html').read_text()
     sidebar = mcp.split('id="sidebar-category-ai-tools"', 1)[1].split('</details>', 1)[0]
     assert sorted(re.findall(r'href="/docs/(ai-tools/[^/]+)/"', sidebar)) == AI_GUIDES
+    grids = re.findall(r'<div class="guide-cards" data-guide-cards="ai-tools">(.*?)</div>', mcp, re.S)
+    assert len(grids) == 4
+    cards = ''.join(grids)
+    slugs = re.findall(r'class="guide-card" href="/docs/(ai-tools/[^/]+)/"', cards)
+    assert sorted(slugs) == AI_GUIDES
+    assert re.findall(r'src="/docs/icons/(ai-tools/[^/]+)\.svg"', cards) == slugs
+    guide_md = (output / 'getting-started/mcp/index.md').read_text().split('## Integration guides', 1)[1]
+    assert re.findall(r'^- \[.+?\]\(.+?/docs/(ai-tools/[^/]+)/\)', guide_md, re.M) == slugs
     for guide in AI_GUIDES:
-        assert f'href="/docs/{guide}/"' in mcp.split('id="mainContent"', 1)[1], guide
         assert f'/icons/{guide}.svg"' in sidebar, guide
     intro = (output / 'getting-started/introduction/index.html').read_text().split('id="mainContent"', 1)[1]
     intro_md = (output / 'getting-started/introduction/index.md').read_text()

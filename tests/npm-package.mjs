@@ -5,11 +5,40 @@ import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { after, test } from 'node:test';
+import tailwindcss from '@tailwindcss/postcss';
+import postcss from 'postcss';
 
 // Run after npm run build:npm. These checks use the shipped entry points.
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const temporary = mkdtempSync(join(tmpdir(), 'flowbite-package-test-'));
 after(() => rmSync(temporary, { recursive: true, force: true }));
+
+for (const file of ['flowbite.css', 'flowbite.min.css']) {
+    test(`${file} imports with Tailwind without docs assets`, async () => {
+        const css = readFileSync(join(root, 'dist', file), 'utf8');
+        const input = [
+            '@import "tailwindcss" source(none);',
+            `@import "./dist/${file}";`,
+            '@plugin "./plugin.js";',
+        ].join('\n');
+        await postcss([tailwindcss({ base: root })]).process(input, {
+            from: join(root, 'consumer.css'),
+        });
+
+        assert.ok(!/&(?:amp|gt|lt)\\?;/.test(css), 'HTML-escaped selector');
+        assert.ok(!/url\(\s*['"]?\/docs\//.test(css), 'Docs asset URL');
+        for (const selector of [
+            '.tooltip-arrow',
+            '.translate-x-full',
+            '.grid-cols-7',
+            '.\\[\\&\\>div\\]\\:mx-auto',
+            '.\\[\\&\\>div\\>div\\]\\:shadow-none',
+            '.\\[\\&\\>svg\\]\\:\\!text-white',
+        ]) {
+            assert.ok(css.includes(selector), 'Missing selector ' + selector);
+        }
+    });
+}
 
 test('CommonJS consumers can load the public API without a browser', () => {
     execFileSync(
@@ -142,6 +171,7 @@ test('npm includes the library, themes, locales, and licenses without docs or pr
         pkg.module,
         pkg.types,
         'dist/flowbite.min.js',
+        'dist/flowbite.css',
         'dist/flowbite.min.css',
         'dist/flowbite.turbo.min.js',
         'dist/flowbite.phoenix.min.js',
