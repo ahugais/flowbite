@@ -1,0 +1,11 @@
+{{- /* Keep Hugo's link targets and the full headings in the article and Markdown. */ -}}
+{{- $toc := .TableOfContents -}}
+{{- if .Params.guide_steps -}}
+  {{- range $id, $heading := .Fragments.HeadingsMap -}}
+    {{- with index hugo.Data.guide_toc $id -}}
+      {{- $anchor := printf `<a href="#%s">` $id -}}
+      {{- $toc = replace $toc (print $anchor $heading.Title "</a>") (print $anchor (htmlEscape .) "</a>") -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- $toc | safeHTML -}}

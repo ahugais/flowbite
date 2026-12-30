@@ -1427,6 +1427,100 @@ The source files are also available to be cloned or downloaded from the official
 
 ---
 
+# Flowbite - Tailwind CSS UI components library
+
+Flowbite is an open-source UI framework for agentic coding. Build websites and applications with the same components, design tokens and layout patterns you give your AI coding agent.
+
+[Web page](https://flowbite.com/docs/getting-started/introduction/) · [Markdown](https://flowbite.com/docs/getting-started/introduction/index.md)
+
+<iframe id="introduction" class="intro-video" src="https://www.youtube.com/embed/KaLxCiilHns" title="Introduction to Flowbite" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+## Getting started
+
+Start with a single component or put together an entire page. Flowbite uses Tailwind CSS for styling and JavaScript for interactions such as opening a dropdown or switching tabs.
+
+- [Quickstart](https://flowbite.com/docs/getting-started/quickstart/) — Install Flowbite with npm or try it in a page using the CDN.
+- [Components](https://flowbite.com/docs/components/alerts/) — Explore interactive examples for forms, menus, modals and more.
+- [Flowbite Blocks](https://flowbite.com/blocks/) — Start with a complete section for a website, dashboard or store.
+- [Figma design files](https://flowbite.com/figma/) — Design with the same colors, spacing and components you use in code.
+- [Flowbite Icons](https://flowbite.com/icons/) — Customize solid and outline icons and copy them as SVG or JSX.
+- [Flowbite Pro](https://flowbite.com/pro/) — Compare editions for premium blocks, templates and design files.
+
+## AI tools
+
+Connect the [Flowbite MCP server](/docs/getting-started/mcp/) to your editor or coding agent. Your agent can look up patterns as you work and adapt them to your project. Choose your tool for setup and sign-in instructions.
+
+- [Claude](https://flowbite.com/docs/ai-tools/claude/)
+- [Codex](https://flowbite.com/docs/ai-tools/codex/)
+- [Grok Build](https://flowbite.com/docs/ai-tools/grok-build/)
+- [Antigravity](https://flowbite.com/docs/ai-tools/antigravity/)
+- [Cursor](https://flowbite.com/docs/ai-tools/cursor/)
+- [Z.ai](https://flowbite.com/docs/ai-tools/z-ai/)
+- [Hermes](https://flowbite.com/docs/ai-tools/hermes/)
+- [OpenClaw](https://flowbite.com/docs/ai-tools/openclaw/)
+- [Eve](https://flowbite.com/docs/ai-tools/eve/)
+- [Mistral](https://flowbite.com/docs/ai-tools/mistral/)
+- [OpenCode](https://flowbite.com/docs/ai-tools/opencode/)
+- [VS Code](https://flowbite.com/docs/ai-tools/vscode/)
+- [Windsurf](https://flowbite.com/docs/ai-tools/windsurf/)
+- [JetBrains](https://flowbite.com/docs/ai-tools/jetbrains/)
+- [Zed](https://flowbite.com/docs/ai-tools/zed/)
+- [GitHub Copilot](https://flowbite.com/docs/ai-tools/github-copilot/)
+- [Cline](https://flowbite.com/docs/ai-tools/cline/)
+- [Qwen](https://flowbite.com/docs/ai-tools/qwen/)
+- [Amp](https://flowbite.com/docs/ai-tools/amp/)
+- [Goose](https://flowbite.com/docs/ai-tools/goose/)
+- [Lovable](https://flowbite.com/docs/ai-tools/lovable/)
+- [Replit](https://flowbite.com/docs/ai-tools/replit/)
+- [v0](https://flowbite.com/docs/ai-tools/v0/)
+
+### Try a prompt
+
+Open a page in your project and describe what you want to change. Include the behavior you want to keep.
+
+> Use Flowbite to make our dashboard easier to navigate on mobile. Turn the sidebar into a drawer, keep the current links and make sure I can close it with the Escape key.
+
+You can also share a [documentation page in Markdown](/docs/getting-started/llm/) with your agent or point it to a specific [Flowbite block](/blocks/).
+
+## Frameworks and libraries
+
+Choose your stack to see where to install Flowbite, how to load its styles and how to initialize interactive components. For plain HTML, follow the [Quickstart](/docs/getting-started/quickstart/). For typed JavaScript, see the [TypeScript guide](/docs/getting-started/typescript/).
+
+- [UI SDK](https://flowbite.com/docs/getting-started/ui-sdk/)
+- [MCP UI](https://flowbite.com/docs/getting-started/mcp-ui/)
+- [React](https://flowbite.com/docs/getting-started/react/)
+- [Next.js](https://flowbite.com/docs/getting-started/next-js/)
+- [Vue](https://flowbite.com/docs/getting-started/vue/)
+- [Nuxt](https://flowbite.com/docs/getting-started/nuxt-js/)
+- [Svelte](https://flowbite.com/docs/getting-started/svelte/)
+- [Angular](https://flowbite.com/docs/getting-started/angular/)
+- [Astro](https://flowbite.com/docs/getting-started/astro/)
+- [Remix](https://flowbite.com/docs/getting-started/remix/)
+- [Meteor.js](https://flowbite.com/docs/getting-started/meteor-js/)
+- [Gatsby](https://flowbite.com/docs/getting-started/gatsby/)
+- [SolidJS](https://flowbite.com/docs/getting-started/solid-js/)
+- [Qwik](https://flowbite.com/docs/getting-started/qwik/)
+- [Laravel](https://flowbite.com/docs/getting-started/laravel/)
+- [Symfony](https://flowbite.com/docs/getting-started/symfony/)
+- [Rails](https://flowbite.com/docs/getting-started/rails/)
+- [Phoenix](https://flowbite.com/docs/getting-started/phoenix/)
+- [Django](https://flowbite.com/docs/getting-started/django/)
+- [Flask](https://flowbite.com/docs/getting-started/flask/)
+- [Blazor](https://flowbite.com/docs/getting-started/blazor/)
+- [Hugo](https://flowbite.com/docs/getting-started/hugo/)
+
+## Resources and community
+
+- [Customize your theme](/docs/customize/theming/) and set up [dark mode](/docs/customize/dark-mode/).
+- Browse [Flowbite Illustrations](/illustrations/) or learn about [design fundamentals](https://www.enhanceui.com/?ref=flowbite-introduction).
+- Upgrading an existing project? See the [Tailwind CSS migration guide](/docs/getting-started/quickstart/#tailwind-css-v3-to-v4).
+- Read the [open-source license](/docs/getting-started/license/) and [contribute on GitHub](https://github.com/bergside/flowbite).
+- Join the [Discord community](https://discord.gg/4eeurUVvTy), watch [Flowbite on YouTube](https://www.youtube.com/channel/UC_Ms4V2kYDsh7F_CSsHyQ6A) or [work with us](/work-with-us/).
+
+Flowbite was created by [Zoltán Szőgyényi](https://twitter.com/zoltanszogyenyi) and [Robert Tanislav](https://twitter.com/RobertTanislav).
+
+---
+
 # GitHub Copilot MCP integration - Flowbite
 
 Set up the Flowbite MCP server in GitHub Copilot CLI to give your agent access to component examples and design context when reviewing or implementing UI changes
@@ -55627,100 +55721,6 @@ Connect `snapshot`, `query`, and `act` to your agent's tools. Use `activate` wit
 ## Blog templates
 
 You can check out the following [blog template](https://flowbite.com/blocks/publisher/blog-templates/) layouts from Flowbite Blocks that use the Typography plugin.
-
----
-
-# Tailwind CSS UI components library
-
-Flowbite is an open-source UI framework for agentic coding. Build websites and applications with the same components, design tokens and layout patterns you give your AI coding agent.
-
-[Web page](https://flowbite.com/docs/getting-started/introduction/) · [Markdown](https://flowbite.com/docs/getting-started/introduction/index.md)
-
-<iframe id="introduction" class="intro-video" src="https://www.youtube.com/embed/KaLxCiilHns" title="Introduction to Flowbite" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-
-## Getting started
-
-Start with a single component or put together an entire page. Flowbite uses Tailwind CSS for styling and JavaScript for interactions such as opening a dropdown or switching tabs.
-
-- [Quickstart](https://flowbite.com/docs/getting-started/quickstart/) — Install Flowbite with npm or try it in a page using the CDN.
-- [Components](https://flowbite.com/docs/components/alerts/) — Explore interactive examples for forms, menus, modals and more.
-- [Flowbite Blocks](https://flowbite.com/blocks/) — Start with a complete section for a website, dashboard or store.
-- [Figma design files](https://flowbite.com/figma/) — Design with the same colors, spacing and components you use in code.
-- [Flowbite Icons](https://flowbite.com/icons/) — Customize solid and outline icons and copy them as SVG or JSX.
-- [Flowbite Pro](https://flowbite.com/pro/) — Compare editions for premium blocks, templates and design files.
-
-## AI tools
-
-Connect the [Flowbite MCP server](/docs/getting-started/mcp/) to your editor or coding agent. Your agent can look up patterns as you work and adapt them to your project. Choose your tool for setup and sign-in instructions.
-
-- [Claude](https://flowbite.com/docs/ai-tools/claude/)
-- [Codex](https://flowbite.com/docs/ai-tools/codex/)
-- [Grok Build](https://flowbite.com/docs/ai-tools/grok-build/)
-- [Antigravity](https://flowbite.com/docs/ai-tools/antigravity/)
-- [Cursor](https://flowbite.com/docs/ai-tools/cursor/)
-- [Z.ai](https://flowbite.com/docs/ai-tools/z-ai/)
-- [Hermes](https://flowbite.com/docs/ai-tools/hermes/)
-- [OpenClaw](https://flowbite.com/docs/ai-tools/openclaw/)
-- [Eve](https://flowbite.com/docs/ai-tools/eve/)
-- [Mistral](https://flowbite.com/docs/ai-tools/mistral/)
-- [OpenCode](https://flowbite.com/docs/ai-tools/opencode/)
-- [VS Code](https://flowbite.com/docs/ai-tools/vscode/)
-- [Windsurf](https://flowbite.com/docs/ai-tools/windsurf/)
-- [JetBrains](https://flowbite.com/docs/ai-tools/jetbrains/)
-- [Zed](https://flowbite.com/docs/ai-tools/zed/)
-- [GitHub Copilot](https://flowbite.com/docs/ai-tools/github-copilot/)
-- [Cline](https://flowbite.com/docs/ai-tools/cline/)
-- [Qwen](https://flowbite.com/docs/ai-tools/qwen/)
-- [Amp](https://flowbite.com/docs/ai-tools/amp/)
-- [Goose](https://flowbite.com/docs/ai-tools/goose/)
-- [Lovable](https://flowbite.com/docs/ai-tools/lovable/)
-- [Replit](https://flowbite.com/docs/ai-tools/replit/)
-- [v0](https://flowbite.com/docs/ai-tools/v0/)
-
-### Try a prompt
-
-Open a page in your project and describe what you want to change. Include the behavior you want to keep.
-
-> Use Flowbite to make our dashboard easier to navigate on mobile. Turn the sidebar into a drawer, keep the current links and make sure I can close it with the Escape key.
-
-You can also share a [documentation page in Markdown](/docs/getting-started/llm/) with your agent or point it to a specific [Flowbite block](/blocks/).
-
-## Frameworks and libraries
-
-Choose your stack to see where to install Flowbite, how to load its styles and how to initialize interactive components. For plain HTML, follow the [Quickstart](/docs/getting-started/quickstart/). For typed JavaScript, see the [TypeScript guide](/docs/getting-started/typescript/).
-
-- [UI SDK](https://flowbite.com/docs/getting-started/ui-sdk/)
-- [MCP UI](https://flowbite.com/docs/getting-started/mcp-ui/)
-- [React](https://flowbite.com/docs/getting-started/react/)
-- [Next.js](https://flowbite.com/docs/getting-started/next-js/)
-- [Vue](https://flowbite.com/docs/getting-started/vue/)
-- [Nuxt](https://flowbite.com/docs/getting-started/nuxt-js/)
-- [Svelte](https://flowbite.com/docs/getting-started/svelte/)
-- [Angular](https://flowbite.com/docs/getting-started/angular/)
-- [Astro](https://flowbite.com/docs/getting-started/astro/)
-- [Remix](https://flowbite.com/docs/getting-started/remix/)
-- [Meteor.js](https://flowbite.com/docs/getting-started/meteor-js/)
-- [Gatsby](https://flowbite.com/docs/getting-started/gatsby/)
-- [SolidJS](https://flowbite.com/docs/getting-started/solid-js/)
-- [Qwik](https://flowbite.com/docs/getting-started/qwik/)
-- [Laravel](https://flowbite.com/docs/getting-started/laravel/)
-- [Symfony](https://flowbite.com/docs/getting-started/symfony/)
-- [Rails](https://flowbite.com/docs/getting-started/rails/)
-- [Phoenix](https://flowbite.com/docs/getting-started/phoenix/)
-- [Django](https://flowbite.com/docs/getting-started/django/)
-- [Flask](https://flowbite.com/docs/getting-started/flask/)
-- [Blazor](https://flowbite.com/docs/getting-started/blazor/)
-- [Hugo](https://flowbite.com/docs/getting-started/hugo/)
-
-## Resources and community
-
-- [Customize your theme](/docs/customize/theming/) and set up [dark mode](/docs/customize/dark-mode/).
-- Browse [Flowbite Illustrations](/illustrations/) or learn about [design fundamentals](https://www.enhanceui.com/?ref=flowbite-introduction).
-- Upgrading an existing project? See the [Tailwind CSS migration guide](/docs/getting-started/quickstart/#tailwind-css-v3-to-v4).
-- Read the [open-source license](/docs/getting-started/license/) and [contribute on GitHub](https://github.com/bergside/flowbite).
-- Join the [Discord community](https://discord.gg/4eeurUVvTy), watch [Flowbite on YouTube](https://www.youtube.com/channel/UC_Ms4V2kYDsh7F_CSsHyQ6A) or [work with us](/work-with-us/).
-
-Flowbite was created by [Zoltán Szőgyényi](https://twitter.com/zoltanszogyenyi) and [Robert Tanislav](https://twitter.com/RobertTanislav).
 
 ---
 

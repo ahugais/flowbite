@@ -1,6 +1,6 @@
 ---
 layout: docs
-title: Tailwind CSS UI components library
+title: Flowbite - Tailwind CSS UI components library
 description: Flowbite is an open-source UI framework for agentic coding. Build websites and applications with the same components, design tokens and layout patterns you give your AI coding agent.
 group: getting-started
 toc: true

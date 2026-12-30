@@ -22,23 +22,21 @@
     </div>
 
     <div class="flex items-center lg:shrink-0 lg:whitespace-nowrap">
-      <ul id="flowbiteMenu" class="flex-col hidden pt-6 lg:flex-row lg:self-center lg:py-0 lg:flex">
-        <li class="mb-3 lg:px-2 xl:px-2 lg:mb-0">
+      <ul id="flowbiteMenu" class="hidden items-center text-sm lg:flex">
+        <li class="px-2">
           <a href="{{ "getting-started/quickstart/" | relURL }}" class="text-sm font-medium text-heading hover:text-fg-brand">Quickstart</a>
         </li>
-        <li class="mb-3 lg:px-2 xl:px-2 lg:mb-0">
-          <a href="/blocks/" class="text-sm font-medium text-heading hover:text-fg-brand">Blocks</a>
-        </li>
-        <li class="mb-3 lg:px-2 xl:px-2 lg:mb-0">
+        <li id="catalog-slot">{{ partialCached "catalog-menu.html" . }}</li>
+        <li class="px-2">
           <a href="/figma/" class="text-sm font-medium text-heading hover:text-fg-brand">Figma</a>
         </li>
-        <li class="mb-3 lg:px-2 xl:px-2 lg:mb-0">
+        <li class="px-2">
           <a href="/icons/" class="text-sm font-medium text-heading hover:text-fg-brand">Icons</a>
         </li>
-        <li class="mb-3 lg:px-2 xl:px-2 lg:mb-0">
+        <li class="px-2">
           <a href="/illustrations/" class="text-sm font-medium text-heading hover:text-fg-brand">Illustrations</a>
         </li>
-        <li class="hidden mb-3 lg:px-2 xl:px-2 lg:mb-0 xl:block">
+        <li class="hidden px-2 xl:block">
           <a href="/pro/" class="text-sm font-medium text-heading hover:text-fg-brand">Pro version</a>
         </li>
       </ul>

@@ -1,0 +1,37 @@
+# Short navigation labels keyed by the original section anchor.
+connect-your-account: Connect Flowbite
+editors-and-extensions: Editors & plugins
+coding-agents-and-terminals: Coding agents
+agent-frameworks-and-assistants: Agent frameworks
+browser-sign-in-for-hosted-tools: Browser sign-in
+sign-in-with-flowbite: Flowbite sign-in
+use-flowbite-as-project-context: Project context
+
+add-the-remote-server: Add the server
+configure-the-server: Server setup
+add-the-flowbite-extension: Add the extension
+add-flowbite-to-hermes-agent: Set up Hermes
+add-flowbite-in-copilot-cli: Set up Copilot CLI
+configure-cursor-for-your-project: Set up Cursor
+add-an-http-server-in-zcode: Set up ZCode
+configure-junie-for-your-project: Set up Junie
+configure-flowbite-in-cascade: Set up Cascade
+add-a-context-server-in-zed: Set up Zed
+add-flowbite-to-claude-code: Set up Claude Code
+connect-from-the-amp-cli: Set up Amp CLI
+prepare-the-connection-in-eve: Set up Eve
+add-an-mcp-server-in-vs-code: Set up VS Code
+add-a-personal-mcp-server: Add a server
+add-flowbite-in-the-cline-extension: Set up Cline
+configure-a-custom-mcp-server-in-v0: Set up v0
+register-flowbite-in-opencode: Set up OpenCode
+configure-the-project-with-json: Project JSON
+add-flowbite-to-mistral-vibe: Set up Mistral Vibe
+connect-mistral-work-in-the-browser: Mistral Work
+configure-the-openclaw-connection: Set up OpenClaw
+create-a-personal-chat-connector: Add a connector
+
+adapt-a-hero-section: Adapt a hero
+build-a-pricing-section: Pricing example
+find-a-dashboard-layout: Dashboard example
+review-a-design-and-its-implementation: Review a design
