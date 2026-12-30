@@ -1,0 +1,30 @@
+{
+  "blocks": {
+    "label": "Blocks",
+    "href": "/blocks/",
+    "groups": [{
+      "technology": "Tailwind CSS",
+      "href": "/blocks/",
+      "logo": "tailwind",
+      "items": [
+        { "title": "Marketing UI", "href": "/blocks/marketing/", "description": "Heroes, pricing and testimonials" },
+        { "title": "Application UI", "href": "/blocks/application/", "description": "Tables, forms and navigation" },
+        { "title": "E-commerce UI", "href": "/blocks/e-commerce/", "description": "Products, carts and checkout" },
+        { "title": "Publisher UI", "href": "/blocks/publisher/", "description": "Blog posts, articles and comments" }
+      ]
+    }]
+  },
+  "templates": {
+    "label": "Templates",
+    "href": "/templates/",
+    "groups": [{
+      "technology": "Tailwind CSS",
+      "href": "/templates/tailwind-css/",
+      "logo": "tailwind",
+      "items": [
+        { "title": "Landing Pages", "href": "/preview/tailwind-landing-pages/", "description": "SaaS, agency and product sites" },
+        { "title": "Admin Dashboard", "href": "/preview/tailwind-admin-dashboard/", "description": "Analytics, billing and reports" }
+      ]
+    }]
+  }
+}

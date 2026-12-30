@@ -1,5 +1,14 @@
 {{- $name := .Get 0 -}}
 {{- $links := partial "guide-links.html" (dict "page" .Page "name" $name "slugs" (.Get 1)) -}}
+{{- /* Publish the Introduction list for MCP Settings and the website footer. */ -}}
+{{- if and (eq $name "ai-tools") (not (.Get 1)) -}}
+  {{- $guides := slice -}}
+  {{- range $links -}}
+    {{- $guides = $guides | append (merge . (dict "invert" (in hugo.Data.monochrome_tools .icon))) -}}
+  {{- end -}}
+  {{- $manifest := resources.FromString "navigation/mcp-guides.json" (jsonify (dict "indent" "  ") $guides) -}}
+  {{- $manifest.Publish -}}
+{{- end -}}
 {{- $icons := dict
   "quickstart" "m5 5 7 7-7 7m9-1h5"
   "components" "M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"

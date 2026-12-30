@@ -421,55 +421,7 @@
               {{ end }}
             </aside>
 
-            <aside class="p-4 my-8 bg-neutral-primary-soft border border-light-subtle rounded-base shadow-xs sm:p-6 lg:p-8" aria-label="Subscribe to the Flowbite newsletter">
-              <h3 class="mb-3 text-xl font-semibold text-heading">Get more updates...</h3>
-              <p class="mb-5 text-sm font-normal text-body">Do you want to get notified when a new component is added to Flowbite? Sign up for our newsletter and you'll be among the first to find out about new features, components, versions, and tools.</p>
-              <script src="https://f.convertkit.com/ckjs/ck.5.js"></script>
-              <form
-                  action="https://app.convertkit.com/forms/4692392/subscriptions"
-                  class="seva-form formkit-form"
-                  method="post"
-                  data-sv-form="4692392"
-                  data-uid="344e3b5c48"
-                  data-format="inline"
-                  data-version="5"
-                  data-options='{"settings":{"after_subscribe":{"action":"message","success_message":"Success! Now check your email to confirm your subscription.","redirect_url":""},"analytics":{"google":null,"facebook":null,"segment":null,"pinterest":null,"sparkloop":null,"googletagmanager":null},"modal":{"trigger":"timer","scroll_percentage":null,"timer":5,"devices":"all","show_once_every":15},"powered_by":{"show":true,"url":"https://convertkit.com/features/forms?utm_campaign=poweredby&amp;utm_content=form&amp;utm_medium=referral&amp;utm_source=dynamic"},"recaptcha":{"enabled":false},"return_visitor":{"action":"show","custom_content":""},"slide_in":{"display_in":"bottom_right","trigger":"timer","scroll_percentage":null,"timer":5,"devices":"all","show_once_every":15},"sticky_bar":{"display_in":"top","trigger":"timer","scroll_percentage":null,"timer":5,"devices":"all","show_once_every":15}},"version":"5"}'
-                  min-width="400 500 600 700 800"
-              >
-                  <div data-style="clean" class="flex items-end mb-3">
-                      <ul class="formkit-alert formkit-alert-error" data-element="errors" data-group="alert"></ul>
-                      <div data-element="fields" data-stacked="false" class="flex items-center w-full max-w-md mb-3 seva-fields formkit-fields">
-                          <div class="relative w-full mr-3 formkit-field">
-                              <label for="member_email" class="hidden block mb-2 text-sm font-medium text-heading">Email address</label>
-                              <div class="absolute inset-y-0 left-0 flex items-center pl-3.5 pointer-events-none">
-                                <svg class="w-4 h-4 text-body" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
-                                  <path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="m3.5 5.5 7.893 6.036a1 1 0 0 0 1.214 0L20.5 5.5M4 19h16a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1Z"/>
-                                </svg>
-
-                              </div>
-                              <input
-                                  id="member_email"
-                                  class="formkit-input bg-neutral-secondary-medium border ps-9 border-default-medium text-heading text-sm leading-none rounded-base focus:ring-4 focus:ring-brand-medium block w-full px-3 py-2.5 shadow-xs placeholder:text-body"
-                                  name="email_address"
-                                  aria-label="Email Address"
-                                  placeholder="Your email address..."
-                                  required=""
-                                  type="email"
-                              />
-                          </div>
-                          <button data-element="submit" class="formkit-submit">
-                              <div class="formkit-spinner">
-                                  <div></div>
-                                  <div></div>
-                                  <div></div>
-                              </div>
-                              <span class="px-4 py-2.5 text-sm text-white bg-brand border border-brand hover:bg-brand-strong focus:ring-4 focus:ring-brand-medium shadow-xs font-medium rounded-base focus:outline-none">Subscribe</span>
-                          </button>
-                      </div>
-                  </div>
-              </form>
-              <div class="text-sm font-normal text-body">By subscribing, you agree with ConvertKit's <a rel="nofollow" href="https://convertkit.com/terms" class="text-fg-brand hover:underline font-medium">Terms of Service</a> and <a rel="nofollow" class="text-fg-brand font-medium hover:underline" href="https://convertkit.com/privacy">Privacy Policy</a>.</div>
-            </aside>
+            {{ partialCached "newsletter.html" . }}
 
           </div>
         </div>
