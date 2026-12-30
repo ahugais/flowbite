@@ -1,0 +1,15 @@
+{{- /* The website build adds React editions to these Hugo example pages. */ -}}
+{{- if and (in (slice "components" "forms" "plugins" "typography") .Section) (.HasShortcode "example") -}}
+<template id="example-technology">
+  <details class="docs-picker docs-technology" name="docs-technology">
+    <summary><img src="/docs/navigation/tailwind.svg" alt="" width="16" height="16"><span>Tailwind CSS</span></summary>
+    <div>
+      <details class="docs-versions">
+        <summary><img src="/docs/navigation/tailwind.svg" alt="" width="16" height="16">Tailwind CSS</summary>
+        <div><div>{{ partial "docs-version-links.html" (dict "page" . "example" true) }}</div></div>
+      </details>
+      <a href="{{ replace .RelPermalink "/docs/" "/docs/react/" }}" data-tech="react"><img src="/docs/navigation/react.svg" alt="" width="16" height="16">React</a>
+    </div>
+  </details>
+</template>
+{{- end -}}

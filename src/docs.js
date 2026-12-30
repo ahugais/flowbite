@@ -45,10 +45,11 @@ Array.from(codeBlockElements).forEach(async (e) => {
         while (walker.nextNode()) {
             const node = walker.currentNode;
             if (!node.data.includes('/docs/images/logo.svg')) continue;
-            logoTokens.set(node, node.data);
+            logoTokens.set(node, { original: node.data, language });
             node.data = withThemeLogo(
                 node.data,
-                document.documentElement.dataset.theme
+                document.documentElement.dataset.theme,
+                language
             );
         }
     }
@@ -129,7 +130,8 @@ const initiateCopyToClipboard = (element) => {
         copyTextToClipboard(
             withThemeLogo(
                 getSelectedCode(element),
-                document.documentElement.dataset.theme
+                document.documentElement.dataset.theme,
+                element.querySelector('[data-code-wrapper-html] code')?.dataset.language
             )
         );
         copyText.innerHTML = 'Copied';
@@ -486,19 +488,15 @@ const alignDocsLayout = () => {
 alignDocsLayout();
 
 window.addEventListener('load', () => {
-    // set menu item location scroll
-    const currentHref = window.location.href;
-    const sidebarItemEls = document.querySelectorAll('[data-sidebar-item]');
     const sidenav = document.getElementById('navWrapper');
-    const sidenavHeight = sidenav.clientHeight;
-
-    sidebarItemEls.forEach((s) => {
-        if (s.href === currentHref) {
-            const itemHeight = s.clientHeight;
-            sidenav.scrollTop =
-                s.offsetTop - sidenavHeight / 2 + itemHeight / 2;
-        }
-    });
+    // The active page stays the same when a technology switch adds a fragment.
+    const centerActivePage = () => {
+        const active = sidenav.querySelector('[data-sidebar-item][aria-current="page"]');
+        if (!active || !sidenav.clientHeight) return;
+        sidenav.scrollTop =
+            active.offsetTop - (sidenav.clientHeight - active.clientHeight) / 2;
+    };
+    centerActivePage();
 
     // sidebar functionality
     const sidebar = document.getElementById('sidebar');
@@ -509,10 +507,11 @@ window.addEventListener('load', () => {
         toggleSidebarMobileHamburger,
         toggleSidebarMobileClose
     ) => {
-        sidebar.classList.toggle('hidden');
+        const hidden = sidebar.classList.toggle('hidden');
         sidebarBackdrop.classList.toggle('hidden');
         toggleSidebarMobileHamburger.classList.toggle('hidden');
         toggleSidebarMobileClose.classList.toggle('hidden');
+        if (!hidden) centerActivePage();
     };
 
     const toggleSidebarMobileEl = document.getElementById(
@@ -617,8 +616,8 @@ const applyCssTheme = (themeName) => {
 
     // Update main document theme attribute
     document.documentElement.setAttribute('data-theme', themeName);
-    logoTokens.forEach((original, node) => {
-        node.data = withThemeLogo(original, themeName);
+    logoTokens.forEach(({ original, language }, node) => {
+        node.data = withThemeLogo(original, themeName, language);
     });
 
     // Update iframes

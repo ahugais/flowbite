@@ -211,6 +211,17 @@ def check_output(project, output):
         assert f'>{version}</a>' in changelog, version
 
     dropdowns = (output / 'components/dropdowns/index.html').read_text()
+    header = dropdowns.split('<header id="docs-navbar"', 1)[1].split('</header>', 1)[0]
+    assert header.index('docs-version-menu') < header.index('id="docsearch"')
+    assert 'docs-technology-menu' not in header and 'data-tech=' not in header
+    assert 'docs-version-logo' not in header
+    assert '>v5.0.0</a>' in header and '>v4.0.2</a>' in header and '>v3.1.2</a>' in header
+    example_picker = dropdowns.split('<template id="example-technology">', 1)[1].split('</template>', 1)[0]
+    assert 'href="/docs/react/components/dropdowns/" data-tech="react"' in example_picker
+    assert 'href="/docs/components/dropdowns/" data-tech="v5" aria-current="page"' in example_picker
+    assert 'data-tech="v4"' in example_picker and 'data-tech="v3"' in example_picker
+    assert example_picker.count('class="docs-version-logo"') == 3
+    assert dropdowns.count('id="example-technology"') == 1
     assert dropdowns.count('data-agentic-component="dropdowns"') == 27
     assert dropdowns.count('>UI SDK</button>') == 27
     assert dropdowns.count('id="example-ai-actions"') == 1
@@ -220,6 +231,10 @@ def check_output(project, output):
         assert dropdowns.count(' ' + marker) == 27, marker
     for card in dropdowns.split(' data-preview-initial')[1:]:
         assert card.index('data-example-ai') < card.index('docs-preview-devices') < card.index('data-toggle-dark') < card.index('toggle-agents')
+        button = re.search(r'<button id="([^"]+)-agents-toggle"[^>]+>', card)
+        target = button[1] + '-agents-tooltip'
+        assert f'data-tooltip-target="{target}"' in button[0] and f'aria-describedby="{target}"' in button[0]
+        assert card.count(f'id="{target}" role="tooltip"') == 1
     parser = CodeBlocks()
     parser.feed(dropdowns)
     source = (project / 'content/components/dropdowns.md').read_text()

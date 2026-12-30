@@ -144,13 +144,17 @@
           {{- end }}
         {{- end -}}
         {{ if $agentic }}
-        <button id="{{ $id }}-agents-toggle" type="button" aria-pressed="false" title="Simulate agent interactions" class="toggle-agents inline-flex shrink-0 items-center justify-center gap-2 h-9 px-3 text-xs font-medium text-body bg-neutral-primary-medium border border-default-medium rounded-base focus:outline-none hover:bg-neutral-secondary-strong hover:border-default-strong hover:text-heading aria-pressed:bg-neutral-secondary-strong aria-pressed:border-default-strong aria-pressed:text-heading focus:z-10 focus:ring-2 focus:ring-neutral-tertiary">
+        <button id="{{ $id }}-agents-toggle" type="button" aria-pressed="false" data-tooltip-target="{{ $id }}-agents-tooltip" aria-describedby="{{ $id }}-agents-tooltip" class="toggle-agents inline-flex shrink-0 items-center justify-center gap-2 h-9 px-3 text-xs font-medium text-body bg-neutral-primary-medium border border-default-medium rounded-base focus:outline-none hover:bg-neutral-secondary-strong hover:border-default-strong hover:text-heading aria-pressed:bg-neutral-secondary-strong aria-pressed:border-default-strong aria-pressed:text-heading focus:z-10 focus:ring-2 focus:ring-neutral-tertiary">
           <svg class="w-4 h-4" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
             <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v4M9 3h6M4 11H2v5h2m16-5h2v5h-2M9 16h6M8 11v1m8-1v1"/>
             <rect x="4" y="7" width="16" height="13" rx="3" stroke="currentColor" stroke-width="2"/>
           </svg>
           <span>Agentic preview</span>
         </button>
+        <div id="{{ $id }}-agents-tooltip" role="tooltip" class="absolute z-10 invisible inline-block px-3 py-2 text-sm text-center font-medium text-white transition-opacity duration-300 bg-dark rounded-lg shadow-xs opacity-0 tooltip">
+          <span data-agent-tooltip>See how an AI agent uses this component</span>
+          <div class="tooltip-arrow" data-popper-arrow></div>
+        </div>
         {{- end }}
       </div>
     </div>

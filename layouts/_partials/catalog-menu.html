@@ -1,29 +1,33 @@
 {{- $menus := os.ReadFile "static/navigation/catalog.json" | transform.Unmarshal -}}
 <nav id="catalog-navigation" aria-label="Explore Flowbite">
-  {{- range $menus }}
+  {{- range $key, $menu := $menus }}
+    {{- $hasOverview := not (in (apply .groups "index" "." "href") .href) }}
     <details name="catalog" class="catalog-menu">
       <summary>{{ .label }}</summary>
       <div class="catalog-flyout">
         <div class="catalog-panel">
+          <div class="catalog-tabs" role="tablist" aria-label="{{ .label }} technology" hidden>
+            {{- range .groups }}
+              <button type="button" role="tab" id="catalog-{{ $key }}-tab-{{ .logo }}" aria-controls="catalog-{{ $key }}-panel-{{ .logo }}" data-technology="{{ .logo }}">
+                <img src="/docs/navigation/{{ .logo }}.svg" alt="" width="18" height="18">{{ .technology }}
+              </button>
+            {{- end }}
+          </div>
           {{- range .groups }}
-            <section>
-              {{- if .technology }}
-                <a class="catalog-technology" href="{{ .href }}">
-                  <img src="/docs/navigation/{{ .logo }}.svg" alt="" width="18" height="18">{{ .technology }}
-                </a>
-              {{- end }}
+            <section id="catalog-{{ $key }}-panel-{{ .logo }}" class="catalog-group">
               <div class="catalog-links">
                 {{- range .items }}
-                  <a href="{{ .href }}">
-                    <span>{{ .title }}<small>{{ .description }}</small></span>
-                  </a>
+                  <a href="{{ .href }}">{{ .title }}<small>{{ .description }}</small></a>
                 {{- end }}
+              </div>
+              <div class="catalog-footer">
+                <a class="catalog-technology" href="{{ .href }}">View all {{ .technology }} {{ lower $menu.label }}
+                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+                </a>
+                {{- if $hasOverview }}<a class="catalog-all" href="{{ $menu.href }}">All technologies</a>{{ end }}
               </div>
             </section>
           {{- end }}
-          <a class="catalog-all" href="{{ .href }}">View all {{ lower .label }}
-            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
-          </a>
         </div>
       </div>
     </details>

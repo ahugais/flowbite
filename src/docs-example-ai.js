@@ -29,6 +29,7 @@ function examplePrompt(card, includeSource) {
         card
             .querySelector('[data-toggle-agentic-code]')
             ?.getAttribute('aria-selected') === 'true';
+    const react = card.querySelector('[data-code-wrapper-html] [data-language="jsx"]');
     const prompt = [
         `Integrate the “${title}” example from Flowbite into my project.`,
         url + (anchor ? '#' + encodeURIComponent(anchor) : ''),
@@ -38,7 +39,7 @@ function examplePrompt(card, includeSource) {
         }. Preserve responsive layout, keyboard access and both color modes.`,
         sdk
             ? 'Use the UI SDK version with agent actions.'
-            : 'Use the standard Flowbite example.',
+            : react ? 'Use the React component and its JSX.' : 'Use the standard Flowbite example.',
     ];
     // App links stay short. Only an explicit copy includes the original snippets.
     if (!includeSource)
@@ -51,10 +52,11 @@ function examplePrompt(card, includeSource) {
             ?.getAttribute('data-clipboard-content-' + type)
             ?.trim();
         if (!code) continue;
+        const language = type === 'agentic' ? 'html' : react && type === 'html' ? 'jsx' : type;
         prompt.push(
             '',
-            '```' + (type === 'agentic' ? 'html' : type),
-            withThemeLogo(code, theme),
+            '```' + language,
+            withThemeLogo(code, theme, language),
             '```'
         );
     }

@@ -41189,9 +41189,49 @@ Learn how to install Tailwind CSS with Flowbite for your React project and start
 
 [Web page](https://flowbite.com/docs/getting-started/react/) · [Markdown](https://flowbite.com/docs/getting-started/react/index.md)
 
-[React](https://react.dev/) is one of the most popular front-end libraries in the world used by websites such as Facebook, Instagram, Yahoo Mail, Dropbox, and more built by the Meta (formerly Facebook) company.
+Use Flowbite with [React](https://react.dev/) by copying a JSX example into your app or by installing the [Flowbite React](https://flowbite-react.com/) component library.
 
-Coupled with Tailwind CSS and the React components from Flowbite you will be able to develop applications faster than ever based on the [Flowbite React](https://flowbite-react.com) library using advanced theming functionalities and React specific components and methodologies.
+## Copy JSX
+
+Start with [React buttons](/docs/react/components/buttons/), a [React timeline](/docs/react/components/timeline/) or a complete [React block](/blocks/react/). Each example exports a React component that you can edit directly. These examples use Tailwind CSS v4 and the core Flowbite v5 package.
+
+Install Flowbite in your React project with [Tailwind CSS](/docs/getting-started/quickstart/) configured.
+
+
+```bash
+npm install flowbite@5
+```
+
+
+Add the theme and plugin to your Tailwind stylesheet. For a stylesheet in `src/`, the path to Flowbite is relative to that directory.
+
+
+src/index.css
+
+```css
+@import "tailwindcss";
+@import "flowbite/src/themes/themes";
+@plugin "flowbite/plugin";
+@source "../node_modules/flowbite";
+@custom-variant dark (&:where(.dark, .dark *));
+```
+
+
+Save the JSX as `src/Example.jsx`. Import the default export to use it in your app.
+
+
+src/App.jsx
+
+```jsx
+import Example from './Example.jsx'
+
+export default function App() {
+  return <Example />
+}
+```
+
+
+Set `data-theme="modern"` on the `<html>` element and add the `dark` class there for dark mode. Interactive examples load Flowbite after React mounts the component. Keep their client directive and effect when copying the code. For a block with images, download its ZIP and put the included assets in your public folder.
 
 ## Getting started
 

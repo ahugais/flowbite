@@ -23,6 +23,7 @@ test('previews and copied examples follow the selected logo and restore Modern',
         assert.equal(logo.getAttribute('src'), path);
         assert.equal(logo.alt, 'Flowbite');
         assert.equal(withThemeLogo(markup, theme), `<img src="${path}">`);
+        assert.equal(withThemeLogo(markup, theme, 'jsx'), `<img src="https://flowbite.com${path}">`);
         assert.equal(withThemeLogo(markup.replace('https://', 'https://www.'), theme), `<img src="${path}">`);
         assert.equal(withThemeLogo('"/docs/images/logo.svg"', theme), `"${path}"`);
         assert.equal(other.src, 'https://example.test/docs/images/logo.svg');
