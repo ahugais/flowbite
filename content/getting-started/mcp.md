@@ -32,10 +32,21 @@ Keep your email verification code in the Flowbite sign-in window. To finish a co
 
 Choose the tool you use to build your interface. Each guide includes the connection settings and an example you can adapt to your own project.
 
-- **Editors and extensions** — [Cursor](/docs/ai-tools/cursor/), [VS Code](/docs/ai-tools/vscode/), [Windsurf](/docs/ai-tools/windsurf/), [JetBrains](/docs/ai-tools/jetbrains/), [Zed](/docs/ai-tools/zed/), [Cline](/docs/ai-tools/cline/), [Antigravity](/docs/ai-tools/antigravity/), [Z.ai](/docs/ai-tools/z-ai/).
-- **Coding agents and terminals** — [Claude](/docs/ai-tools/claude/), [Codex](/docs/ai-tools/codex/), [Grok Build](/docs/ai-tools/grok-build/), [OpenCode](/docs/ai-tools/opencode/), [GitHub Copilot](/docs/ai-tools/github-copilot/), [Mistral](/docs/ai-tools/mistral/), [Qwen](/docs/ai-tools/qwen/), [Amp](/docs/ai-tools/amp/), [Goose](/docs/ai-tools/goose/).
-- **Agent frameworks and assistants** — [Hermes](/docs/ai-tools/hermes/), [OpenClaw](/docs/ai-tools/openclaw/), [Eve](/docs/ai-tools/eve/).
-- **Web app builders** — [Lovable](/docs/ai-tools/lovable/), [Replit](/docs/ai-tools/replit/), [v0](/docs/ai-tools/v0/).
+### Editors and extensions
+
+{{< guide-cards "ai-tools" "cursor vscode windsurf jetbrains zed cline antigravity z-ai" >}}
+
+### Coding agents and terminals
+
+{{< guide-cards "ai-tools" "claude codex grok-build opencode github-copilot mistral qwen amp goose" >}}
+
+### Agent frameworks and assistants
+
+{{< guide-cards "ai-tools" "hermes openclaw eve" >}}
+
+### Web app builders
+
+{{< guide-cards "ai-tools" "lovable replit v0" >}}
 
 ### Browser sign-in for hosted tools
 

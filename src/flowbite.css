@@ -1,4 +1,7 @@
-@import "tailwindcss";
+/* Limit the npm and CDN bundles to runtime and component classes. */
+@import "tailwindcss" source(none);
+@source "./components";
+@source "../build/css/component-classes.txt";
 @plugin "./../plugin.js";
 @plugin "flowbite-typography";
 
