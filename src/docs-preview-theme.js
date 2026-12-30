@@ -17,10 +17,12 @@ export function applyPreviewTheme(preview, theme) {
     });
 }
 
-// A pasted example should use the project’s own logo, including on legacy pages.
-export function withThemeLogo(text, theme) {
+// The JSX examples use hosted sample media so they work in another app.
+// Keep the local logo convention for existing HTML examples.
+export function withThemeLogo(text, theme, language) {
     return text.replace(
-        /(^|["'])(?:https:\/\/(?:www\.)?flowbite\.com)?\/docs\/images\/logo\.svg(?=["']|$)/g,
-        '$1' + logoPath(theme)
+        /(^|["'])(https:\/\/(?:www\.)?flowbite\.com)?\/docs\/images\/logo\.svg(?=["']|$)/g,
+        (_, quote, origin) =>
+            quote + (language === 'jsx' && origin ? origin : '') + logoPath(theme)
     );
 }

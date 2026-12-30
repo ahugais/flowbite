@@ -27,6 +27,8 @@ export function initiateAgentPreview(element, setLoading = () => {}) {
     const markup = element.querySelector('template[data-agentic-markup]');
     let iframe = element.querySelector('.iframe-code');
     if (!button || !markup || !iframe) return;
+    const tooltip = element.querySelector('[data-agent-tooltip]');
+    const idleHint = tooltip?.textContent;
     const keepHeight =
         !['tables', 'timeline'].includes(markup.dataset.agenticComponent) &&
         Boolean(
@@ -101,6 +103,7 @@ export function initiateAgentPreview(element, setLoading = () => {}) {
         simulation?.abort();
         simulation = null;
         button.setAttribute('aria-pressed', 'false');
+        if (tooltip) tooltip.textContent = idleHint;
     };
 
     const applyAppearance = (preview) => {
@@ -416,7 +419,7 @@ export function initiateAgentPreview(element, setLoading = () => {}) {
             return;
         }
         selectCodeTab(element, 'agentic');
-        button.title = 'Simulate agent interactions';
+        if (tooltip) tooltip.textContent = 'Stop the agent simulation';
         const current = new AbortController();
         simulation = current;
         button.setAttribute('aria-pressed', 'true');
@@ -428,8 +431,11 @@ export function initiateAgentPreview(element, setLoading = () => {}) {
         } catch (error) {
             if (!current.signal.aborted) {
                 console.error('Agent simulation failed:', error);
-                button.title =
-                    'Unable to start the simulation. Reload the page and try again.';
+                stop();
+                if (tooltip) {
+                    tooltip.textContent =
+                        'Unable to start the simulation. Reload the page and try again.';
+                }
             }
         } finally {
             if (simulation === current) stop();

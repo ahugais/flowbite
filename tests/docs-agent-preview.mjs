@@ -198,6 +198,8 @@ function fixture(component = 'badge', { placeholder = false } = {}) {
     const original = new Frame();
     stage.append(original);
     const button = new Element();
+    const tooltip = new Element();
+    tooltip.textContent = 'See how an AI agent uses this component';
     const loading = [];
     const darkButton = new Element();
     darkButton.dataset.toggleDark = 'light';
@@ -228,6 +230,7 @@ function fixture(component = 'badge', { placeholder = false } = {}) {
                 frame.classList.contains('iframe-code')
             ),
             '.toggle-agents': button,
+            '[data-agent-tooltip]': tooltip,
             'template[data-agentic-markup]': markup,
             '.toggle-dark-state-example': darkButton,
             '.toggle-rtl': rtlButton,
@@ -287,6 +290,7 @@ function fixture(component = 'badge', { placeholder = false } = {}) {
         original,
         frames,
         button,
+        tooltip,
         card,
         controls,
         errors,
@@ -397,6 +401,16 @@ for (const component of [
         assert.equal(view.simulations.length, 2);
     });
 }
+
+test('agent tooltip describes the current action without a second native tooltip', () => {
+    const view = fixture();
+    const idleHint = view.tooltip.textContent;
+    view.click();
+    assert.equal(view.tooltip.textContent, 'Stop the agent simulation');
+    assert.equal(view.button.title, undefined);
+    view.click();
+    assert.equal(view.tooltip.textContent, idleHint);
+});
 
 test('switching back or requesting another preview cancels a stale load', async () => {
     const view = fixture();
@@ -525,7 +539,9 @@ test('failed or timed-out assets preserve the visible preview and allow retry', 
         assert.deepEqual(view.loading, [true, false]);
         assert.equal(view.button.getAttribute('aria-pressed'), 'false');
         assert.equal(view.timers.size, 0);
+        assert.match(view.tooltip.textContent, /Unable to start/);
         view.click();
+        assert.equal(view.tooltip.textContent, 'Stop the agent simulation');
         view.frames[1].load();
         await flush();
         await view.tick();

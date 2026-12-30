@@ -121,9 +121,18 @@ test('v5 and v4 render correct version links and fallbacks without client JavaSc
     const page = (output, path) =>
         readFileSync(join(output, path, 'index.html'), 'utf8');
     const menu = (html) =>
+        html.match(/<details id="docs-version-menu"[^]*?<\/details>/)?.[0] ??
         html.match(/<div id="dropdownFlowbiteVersion"[^]*?<\/div>/)?.[0];
     const latest = page(latestOutput, 'components/accordion');
-    assert.match(latest, /aria-label="Documentation version: v5\.0\.0"/);
+    assert.doesNotMatch(latest, /id="dropdownFlowbiteVersionButton"/);
+    assert.match(menu(latest), /aria-label="Documentation version: v5\.0\.0"/);
+    assert.doesNotMatch(menu(latest), /data-tech=|\/docs\/react\//);
+    assert.doesNotMatch(menu(latest), /<img|Flowbite v/);
+    assert.deepEqual(
+        [...menu(latest).matchAll(/<a [^>]+>(v[\d.]+)<\/a>/g)].map((match) => match[1]),
+        ['v5.0.0', 'v4.0.2', 'v3.1.2']
+    );
+    assert.match(menu(latest), /href="\/docs\/components\/accordion\/" aria-current="page"/);
     assert.match(
         menu(latest),
         /href="https:\/\/v4\.flowbite\.com\/docs\/components\/accordion\/"/
@@ -132,7 +141,7 @@ test('v5 and v4 render correct version links and fallbacks without client JavaSc
         menu(latest),
         /href="https:\/\/v3\.flowbite\.com\/docs\/components\/accordion\/"/
     );
-    assert.doesNotMatch(menu(latest), />v5\.0\.0<|%!s|%25!s/);
+    assert.doesNotMatch(menu(latest), /%!s|%25!s/);
 
     const sdk = page(latestOutput, 'getting-started/ui-sdk');
     assert.match(

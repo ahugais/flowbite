@@ -395,6 +395,7 @@
             <p class="text-lg text-body">{{ .Page.Params.Description | markdownify }}</p>
           </div>
 
+          {{ partial "docs-technology.html" . }}
           {{ if .HasShortcode "example" }}{{ partial "example-ai.html" . }}
           {{ end }}<div id="mainContent" class="lg:px-8 xl:pb-24 py-8 lg:pb-16">
 

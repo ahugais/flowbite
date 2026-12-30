@@ -17,8 +17,9 @@
 <script src="{{ index $assets "flowbite.min.js" }}"></script>
 <script src="{{ index $assets "docs.js" }}"></script>
 <script type="module">
-  import { bindCatalogMenu } from '{{ index $assets "navigation/catalog.js" | safeJS }}'
+  import { bindCatalogMenu, bindDocsTechnology } from '{{ index $assets "navigation/catalog.js" | safeJS }}'
   import { bindNpmBadge } from '{{ index $assets "navigation/npm-downloads.js" | safeJS }}'
+  bindDocsTechnology()
   bindNpmBadge(document.querySelector('[data-npm-downloads]'))
   const nav = document.getElementById('catalog-navigation')
   const slot = document.getElementById('catalog-slot')
