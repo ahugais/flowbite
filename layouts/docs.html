@@ -481,7 +481,7 @@
               {{ partial "docs-ai-tools" . }}
               {{ if (eq .Page.Params.toc true) }}
               <h4 class="pl-2.5 mb-2 text-sm font-semibold tracking-wide text-heading uppercase lg:text-xs">On this page</h4>
-              {{ .TableOfContents }}
+              {{ partial "docs-toc.html" . }}
               {{ end }}
               <!-- Enhance UI book -->
               <aside class="w-full max-w-52 mt-6 mx-auto border-t border-light-subtle pt-8">

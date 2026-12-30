@@ -79,6 +79,17 @@ def check_output(project, output):
     assert full.startswith(short) and 'strictly forbidden' in short
     assert not re.search(r'\{\{[<%]|\ufffd', full)
     mcp = (output / 'getting-started/mcp/index.html').read_text()
+    toc = mcp.split('id="TableOfContents">', 1)[1].split('</nav>', 1)[0]
+    for anchor, label in {
+        'editors-and-extensions': 'Editors &amp; plugins',
+        'coding-agents-and-terminals': 'Coding agents',
+        'agent-frameworks-and-assistants': 'Agent frameworks',
+        'browser-sign-in-for-hosted-tools': 'Browser sign-in',
+        'use-flowbite-as-project-context': 'Project context',
+    }.items():
+        assert f'<a href="#{anchor}">{label}</a>' in toc, anchor
+        assert f'<span id="{anchor}"' in mcp, anchor
+    assert 'Coding agents and terminals' in mcp.split('id="TableOfContents">', 1)[0]
     sidebar = mcp.split('id="sidebar-category-ai-tools"', 1)[1].split('</details>', 1)[0]
     assert sorted(re.findall(r'href="/docs/(ai-tools/[^/]+)/"', sidebar)) == AI_GUIDES
     grids = re.findall(r'<div class="guide-cards" data-guide-cards="ai-tools">(.*?)</div>', mcp, re.S)
@@ -91,8 +102,13 @@ def check_output(project, output):
     assert re.findall(r'^- \[.+?\]\(.+?/docs/(ai-tools/[^/]+)/\)', guide_md, re.M) == slugs
     for guide in AI_GUIDES:
         assert f'/icons/{guide}.svg"' in sidebar, guide
-    intro = (output / 'getting-started/introduction/index.html').read_text().split('id="mainContent"', 1)[1]
+    intro_page = (output / 'getting-started/introduction/index.html').read_text()
+    intro_title = 'Flowbite - Tailwind CSS UI components library'
+    assert f'<title>{intro_title}</title>' in intro_page
+    assert f'id="content">{intro_title}</h1>' in intro_page
+    intro = intro_page.split('id="mainContent"', 1)[1]
     intro_md = (output / 'getting-started/introduction/index.md').read_text()
+    assert intro_md.startswith(f'# {intro_title}\n')
     assert 'youtube.com/embed/KaLxCiilHns' in intro
     for group in ('ai-tools', 'integrations'):
         navigation = mcp.split(f'id="sidebar-category-{group}"', 1)[1].split('</details>', 1)[0]
@@ -128,6 +144,8 @@ def check_output(project, output):
         for prompt in prompts:
             assert '> ' + prompt in markdown, route
         if route.startswith('ai-tools/') or route == 'getting-started/mcp':
+            toc = html.split('id="TableOfContents">', 1)[1].split('</nav>', 1)[0]
+            assert 'href="#use-flowbite-as-project-context">Project context</a>' in toc, route
             for rendered in [html, markdown]:
                 assert mcp_url in rendered and 'npx flowbite-mcp' not in rendered, route
                 assert 'Allow access' in rendered, route

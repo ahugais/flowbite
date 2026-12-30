@@ -1,3 +1,8 @@
+/* Keep wrapped lines inside the nested link's indentation. */
+#TableOfContents a {
+  display: block;
+}
+
 /* Preserve the ordered list and its native counter, including nested code samples. */
 #mainContent > ol {
   margin-block: 1.5rem;
