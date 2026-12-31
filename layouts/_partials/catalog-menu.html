@@ -1,7 +1,6 @@
 {{- $menus := os.ReadFile "static/navigation/catalog.json" | transform.Unmarshal -}}
 <nav id="catalog-navigation" aria-label="Explore Flowbite">
   {{- range $key, $menu := $menus }}
-    {{- $hasOverview := not (in (apply .groups "index" "." "href") .href) }}
     <details name="catalog" class="catalog-menu">
       <summary>{{ .label }}</summary>
       <div class="catalog-flyout">
@@ -24,7 +23,6 @@
                 <a class="catalog-technology" href="{{ .href }}">View all {{ .technology }} {{ lower $menu.label }}
                   <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
                 </a>
-                {{- if $hasOverview }}<a class="catalog-all" href="{{ $menu.href }}">All technologies</a>{{ end }}
               </div>
             </section>
           {{- end }}

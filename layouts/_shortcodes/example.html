@@ -84,50 +84,50 @@
     <div class="docs-preview-toolbar">
       <div data-example-ai class="relative inline-flex min-w-0 justify-self-start rounded-base shadow-xs"></div>
       <div class="docs-preview-devices items-center justify-center gap-2">
-        <button {{ if $id }} data-tooltip-target="{{ $id }}-full-screen-tooltip"{{ end }} class="toggle-full-view flex items-center justify-center w-9 h-9 text-xs font-medium text-body bg-neutral-primary-medium border border-default-medium rounded-base focus:outline-none hover:bg-neutral-secondary-strong hover:border-default-strong hover:text-heading focus:z-10 focus:ring-2 focus:ring-neutral-tertiary"><span class="sr-only">Toggle full view</span>
+        <button {{ if $id }} data-tooltip-target="{{ $id }}-full-screen-tooltip"{{ end }} type="button" aria-pressed="true" class="toggle-full-view"><span class="sr-only">Toggle full view</span>
           <svg class="w-5 h-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
             <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v5m-3 0h6M4 11h16M5 15h14a1 1 0 0 0 1-1V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1Z"/>
           </svg>
         </button>
         {{ if $id }}
-          <div id="{{ $id }}-full-screen-tooltip" role="tooltip" class="absolute z-10 invisible inline-block px-3 py-2 text-sm font-medium text-white transition-opacity duration-300 bg-dark rounded-lg shadow-xs opacity-0 tooltip">
+          <div id="{{ $id }}-full-screen-tooltip" role="tooltip" class="absolute z-10 invisible inline-block px-3 py-2 text-sm font-medium text-white motion-safe:transition-opacity motion-safe:duration-75 bg-dark rounded-lg shadow-xs opacity-0 tooltip">
               Toggle full screen
               <div class="tooltip-arrow" data-popper-arrow></div>
           </div>
         {{ end }}
-        <button {{ if $id }} data-tooltip-target="{{ $id }}-tablet-tooltip"{{ end }} class="toggle-tablet-view flex items-center justify-center w-9 h-9 text-xs font-medium text-body bg-neutral-primary-medium border border-default-medium rounded-base focus:outline-none hover:bg-neutral-secondary-strong hover:border-default-strong hover:text-heading focus:z-10 focus:ring-2 focus:ring-neutral-tertiary"><span class="sr-only">Toggle tablet view</span>
+        <button {{ if $id }} data-tooltip-target="{{ $id }}-tablet-tooltip"{{ end }} type="button" aria-pressed="false" class="toggle-tablet-view"><span class="sr-only">Toggle tablet view</span>
           <svg class="w-5 h-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
             <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 18h2M5.875 3h12.25c.483 0 .875.448.875 1v16c0 .552-.392 1-.875 1H5.875C5.392 21 5 20.552 5 20V4c0-.552.392-1 .875-1Z"/>
           </svg>
         </button>
         {{ if $id }}
-          <div id="{{ $id }}-tablet-tooltip" role="tooltip" class="absolute z-10 invisible inline-block px-3 py-2 text-sm font-medium text-white transition-opacity duration-300 bg-dark rounded-lg shadow-xs opacity-0 tooltip">
+          <div id="{{ $id }}-tablet-tooltip" role="tooltip" class="absolute z-10 invisible inline-block px-3 py-2 text-sm font-medium text-white motion-safe:transition-opacity motion-safe:duration-75 bg-dark rounded-lg shadow-xs opacity-0 tooltip">
               Toggle tablet view
               <div class="tooltip-arrow" data-popper-arrow></div>
           </div>
         {{ end }}
-        <button {{ if $id }} data-tooltip-target="{{ $id }}-mobile-tooltip"{{ end }} class="toggle-mobile-view flex items-center justify-center w-9 h-9 text-xs font-medium text-body bg-neutral-primary-medium border border-default-medium rounded-base focus:outline-none hover:bg-neutral-secondary-strong hover:border-default-strong hover:text-heading focus:z-10 focus:ring-2 focus:ring-neutral-tertiary"><span class="sr-only">Toggle mobile view</span>
+        <button {{ if $id }} data-tooltip-target="{{ $id }}-mobile-tooltip"{{ end }} type="button" aria-pressed="false" class="toggle-mobile-view"><span class="sr-only">Toggle mobile view</span>
           <svg class="w-5 h-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
             <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 15h12M6 6h12m-6 12h.01M7 21h10a1 1 0 0 0 1-1V4a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1Z"/>
           </svg>
         </button>
         {{ if $id }}
-        <div id="{{ $id }}-mobile-tooltip" role="tooltip" class="absolute z-10 invisible inline-block px-3 py-2 text-sm font-medium text-white transition-opacity duration-300 bg-dark rounded-lg shadow-xs opacity-0 tooltip">
+        <div id="{{ $id }}-mobile-tooltip" role="tooltip" class="absolute z-10 invisible inline-block px-3 py-2 text-sm font-medium text-white motion-safe:transition-opacity motion-safe:duration-75 bg-dark rounded-lg shadow-xs opacity-0 tooltip">
             Toggle mobile view
             <div class="tooltip-arrow" data-popper-arrow></div>
         </div>
       {{ end }}
       </div>
       <div class="flex justify-end gap-2">
-        <button {{ if $id }} data-tooltip-target="{{ $id }}-toggle-rtl"{{ end }} data-toggle-direction="ltr" type="button" class="toggle-rtl flex items-center justify-center w-9 h-9 text-xs font-medium text-body bg-neutral-primary-medium border border-default-medium rounded-base focus:outline-none hover:bg-neutral-secondary-strong hover:border-default-strong hover:text-heading focus:z-10 focus:ring-2 focus:ring-neutral-tertiary">
+        <button {{ if $id }} data-tooltip-target="{{ $id }}-toggle-rtl"{{ end }} data-toggle-direction="ltr" type="button" class="toggle-rtl docs-preview-action w-9">
           RTL
         </button> 
-        <div id="{{ $id }}-toggle-rtl" role="tooltip" class="absolute z-10 invisible inline-block px-3 py-2 text-sm font-medium text-white transition-opacity duration-300 bg-dark rounded-lg shadow-xs opacity-0 tooltip">
+        <div id="{{ $id }}-toggle-rtl" role="tooltip" class="absolute z-10 invisible inline-block px-3 py-2 text-sm font-medium text-white motion-safe:transition-opacity motion-safe:duration-75 bg-dark rounded-lg shadow-xs opacity-0 tooltip">
             <span class="tooltip-text">Toggle RTL mode</span>
             <div class="tooltip-arrow" data-popper-arrow></div>
         </div>
         {{- if eq $show_dark true -}}
-          <button {{ if $id }} data-tooltip-target="{{ $id }}-toggle-dark-mode-tooltip"{{ end }} type="button" data-toggle-dark="light" class="toggle-dark-state-example flex items-center justify-center w-9 h-9 text-xs font-medium text-body bg-neutral-primary-medium border border-default-medium rounded-base focus:outline-none hover:bg-neutral-secondary-strong hover:border-default-strong hover:text-heading focus:z-10 focus:ring-2 focus:ring-neutral-tertiary">
+          <button {{ if $id }} data-tooltip-target="{{ $id }}-toggle-dark-mode-tooltip"{{ end }} type="button" data-toggle-dark="light" class="toggle-dark-state-example docs-preview-action w-9">
             <svg data-toggle-icon="moon" class="size-4" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
               <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 21a9 9 0 0 1-.5-17.986V3c-.354.966-.5 1.911-.5 3a9 9 0 0 0 9 9c.239 0 .254.018.488 0A9.004 9.004 0 0 1 12 21Z"/>
             </svg>
@@ -137,21 +137,21 @@
             <span class="sr-only">Toggle dark/light mode</span>
           </button>
           {{ if $id }}
-          <div id="{{ $id }}-toggle-dark-mode-tooltip" role="tooltip" class="absolute z-10 invisible inline-block px-3 py-2 text-sm font-medium text-white transition-opacity duration-300 bg-dark rounded-lg shadow-xs opacity-0 tooltip">
+          <div id="{{ $id }}-toggle-dark-mode-tooltip" role="tooltip" class="absolute z-10 invisible inline-block px-3 py-2 text-sm font-medium text-white motion-safe:transition-opacity motion-safe:duration-75 bg-dark rounded-lg shadow-xs opacity-0 tooltip">
               <span class="tooltip-text">Toggle dark mode</span>
               <div class="tooltip-arrow" data-popper-arrow></div>
           </div>
           {{- end }}
         {{- end -}}
         {{ if $agentic }}
-        <button id="{{ $id }}-agents-toggle" type="button" aria-pressed="false" data-tooltip-target="{{ $id }}-agents-tooltip" aria-describedby="{{ $id }}-agents-tooltip" class="toggle-agents inline-flex shrink-0 items-center justify-center gap-2 h-9 px-3 text-xs font-medium text-body bg-neutral-primary-medium border border-default-medium rounded-base focus:outline-none hover:bg-neutral-secondary-strong hover:border-default-strong hover:text-heading aria-pressed:bg-neutral-secondary-strong aria-pressed:border-default-strong aria-pressed:text-heading focus:z-10 focus:ring-2 focus:ring-neutral-tertiary">
+        <button id="{{ $id }}-agents-toggle" type="button" aria-pressed="false" data-tooltip-target="{{ $id }}-agents-tooltip" aria-describedby="{{ $id }}-agents-tooltip" class="toggle-agents docs-preview-action shrink-0 px-3">
           <svg class="w-4 h-4" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
             <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v4M9 3h6M4 11H2v5h2m16-5h2v5h-2M9 16h6M8 11v1m8-1v1"/>
             <rect x="4" y="7" width="16" height="13" rx="3" stroke="currentColor" stroke-width="2"/>
           </svg>
           <span>Agentic preview</span>
         </button>
-        <div id="{{ $id }}-agents-tooltip" role="tooltip" class="absolute z-10 invisible inline-block px-3 py-2 text-sm text-center font-medium text-white transition-opacity duration-300 bg-dark rounded-lg shadow-xs opacity-0 tooltip">
+        <div id="{{ $id }}-agents-tooltip" role="tooltip" class="absolute z-10 invisible inline-block px-3 py-2 text-sm text-center font-medium text-white motion-safe:transition-opacity motion-safe:duration-75 bg-dark rounded-lg shadow-xs opacity-0 tooltip">
           <span data-agent-tooltip>See how an AI agent uses this component</span>
           <div class="tooltip-arrow" data-popper-arrow></div>
         </div>
@@ -161,9 +161,9 @@
   </div>
 
   <div class="code-preview-wrapper"{{ with $iframeHeight }} style="--preview-height: {{ sub (int .) 40 }}px"{{ end }}>
-    <div{{ with .Get "id" }} id="{{ . }}"{{ end }} class="flex p-0 bg-neutral-primary border-default code-preview border-x dark:bg-linear-to-t from-0% from-brand/8 to-[8rem] to-primary">
+    <div{{ with .Get "id" }} id="{{ . }}"{{ end }} class="flex p-0 bg-neutral-primary-soft border-default code-preview border-x dark:bg-linear-to-t from-0% from-brand/8 to-[8rem] to-primary">
       <div class="relative w-full bg-cover bg-no-repeat bg-center dark:bg-[image:var(--squares-pattern-dark-url)] bg-[image:var(--squares-pattern-light-url)]">
-        <iframe {{ if $id }}title="{{ replace $id "-" " "}}"{{ end }} class="w-full h-0 mx-auto bg-neutral-primary iframe-code" {{ if $iframeMaxHeight }}style='max-height: {{  sub (int $iframeMaxHeight) 40 }}px'{{ end }} srcdoc="<!DOCTYPE html><html lang='en' data-theme='modern'><head><meta charset='UTF-8'><meta name='viewport' content='width=device-width, initial-scale=1.0'>{{ if eq $runtime "ui-sdk" }}<style>@layer ui-sdk;</style>{{ end }}<link rel='stylesheet' id='theme' href='{{ index $assets "main.css" }}'></head><body {{ if $iframeHeight }}style='height: {{  sub (int $iframeHeight) 40 }}px'{{ end }} class='{{ if $agentic }}px-5 py-10{{ else }}p-5{{ end }} bg-neutral-primary antialiased {{ if $bodyClass }}{{ $bodyClass }}{{ end }}'><div id='exampleWrapper'{{ if $nativePlugin }} data-plugin-example='{{ $agentic }}'{{ end }} class='{{ if $class }}{{ $class }}{{ end }}'>{{- $preview | safeHTMLAttr -}}{{ if $skeletonPlaceholders }}{{ $skeletonPlaceholdersMarkup }}{{ end }}</div>{{ if $nativePlugin }}<script src='{{ $pluginRuntime }}'></script>{{ else }}{{ if eq $runtime "ui-sdk" }}<script src='{{ index $assets "docs-ui-sdk.min.js" }}'></script>{{ else }}<script src='{{ index $assets "flowbite.min.js" }}'></script>{{ end }}{{ if $charts }}<script src='https://cdn.jsdelivr.net/npm/apexcharts@3.46.0/dist/apexcharts.min.js'></script>{{ end }}{{ if $datatables }}<script src='https://cdn.jsdelivr.net/npm/simple-datatables@9.0.4'></script>{{ end }}<script>window.onload = function () { const anchorTags = document.querySelectorAll('a'); anchorTags.forEach(function(a){a.addEventListener('click', function(ev){ev.preventDefault();})}); {{ if not $disable_init_js }} const dropdownEl = document.querySelector('[data-dropdown-toggle]'); if (dropdownEl) {dropdownEl.click();} const modalEl = document.querySelector('[data-modal-toggle]'); if(modalEl) {modalEl.click(); } {{ if $initDatepicker }} const datepickerEl = document.querySelector('[datepicker]'); if (datepickerEl) { datepickerEl.focus({preventScroll: true}); } {{ end }} const dateRangePickerEl = document.querySelector('[data-rangepicker] input'); if (dateRangePickerEl) { dateRangePickerEl.focus(); } const drawerEl = document.querySelector('[data-drawer-show]'); if (drawerEl) { drawerEl.click(); } {{ end }} }</script>{{ if $wysiwyg }}<script type='importmap'>{{ $wysiwyg_json_fix | safeHTML }}</script>{{ end }}{{ if $javascript }} <script defer {{ if $script_module }}type='module'{{ end }}>
+        <iframe {{ if $id }}title="{{ replace $id "-" " "}}"{{ end }} class="w-full h-0 mx-auto bg-neutral-primary-soft iframe-code" {{ if $iframeMaxHeight }}style='max-height: {{  sub (int $iframeMaxHeight) 40 }}px'{{ end }} srcdoc="<!DOCTYPE html><html lang='en' data-theme='modern'><head><meta charset='UTF-8'><meta name='viewport' content='width=device-width, initial-scale=1.0'>{{ if eq $runtime "ui-sdk" }}<style>@layer ui-sdk;</style>{{ end }}<link rel='stylesheet' id='theme' href='{{ index $assets "main.css" }}'></head><body {{ if $iframeHeight }}style='height: {{  sub (int $iframeHeight) 40 }}px'{{ end }} class='{{ if $agentic }}px-5 py-10{{ else }}p-5{{ end }} bg-neutral-primary-soft antialiased {{ if $bodyClass }}{{ $bodyClass }}{{ end }}'><div id='exampleWrapper'{{ if $nativePlugin }} data-plugin-example='{{ $agentic }}'{{ end }} class='{{ if $class }}{{ $class }}{{ end }}'>{{- $preview | safeHTMLAttr -}}{{ if $skeletonPlaceholders }}{{ $skeletonPlaceholdersMarkup }}{{ end }}</div>{{ if $nativePlugin }}<script src='{{ $pluginRuntime }}'></script>{{ else }}{{ if eq $runtime "ui-sdk" }}<script src='{{ index $assets "docs-ui-sdk.min.js" }}'></script>{{ else }}<script src='{{ index $assets "flowbite.min.js" }}'></script>{{ end }}{{ if $charts }}<script src='https://cdn.jsdelivr.net/npm/apexcharts@3.46.0/dist/apexcharts.min.js'></script>{{ end }}{{ if $datatables }}<script src='https://cdn.jsdelivr.net/npm/simple-datatables@9.0.4'></script>{{ end }}<script>window.onload = function () { const anchorTags = document.querySelectorAll('a'); anchorTags.forEach(function(a){a.addEventListener('click', function(ev){ev.preventDefault();})}); {{ if not $disable_init_js }} const dropdownEl = document.querySelector('[data-dropdown-toggle]'); if (dropdownEl) {dropdownEl.click();} const modalEl = document.querySelector('[data-modal-toggle]'); if(modalEl) {modalEl.click(); } {{ if $initDatepicker }} const datepickerEl = document.querySelector('[datepicker]'); if (datepickerEl) { datepickerEl.focus({preventScroll: true}); } {{ end }} const dateRangePickerEl = document.querySelector('[data-rangepicker] input'); if (dateRangePickerEl) { dateRangePickerEl.focus(); } const drawerEl = document.querySelector('[data-drawer-show]'); if (drawerEl) { drawerEl.click(); } {{ end }} }</script>{{ if $wysiwyg }}<script type='importmap'>{{ $wysiwyg_json_fix | safeHTML }}</script>{{ end }}{{ if $javascript }} <script defer {{ if $script_module }}type='module'{{ end }}>
   {{ if $loadJavascriptListener }}
   window.addEventListener('load', function() {
     const checkForDataLoaded = function() {
@@ -223,7 +223,7 @@
                   <span class="copy-text">Copy</span>
                 </button>
                 {{ if $id }}
-                  <div id="{{ $id }}-copy-clipboard-tooltip" role="tooltip" class="absolute z-10 invisible inline-block px-3 py-2 text-sm font-medium text-white transition-opacity duration-300 bg-dark rounded-lg shadow-xs opacity-0 tooltip">
+                  <div id="{{ $id }}-copy-clipboard-tooltip" role="tooltip" class="absolute z-10 invisible inline-block px-3 py-2 text-sm font-medium text-white motion-safe:transition-opacity motion-safe:duration-75 bg-dark rounded-lg shadow-xs opacity-0 tooltip">
                       Copy to clipboard
                       <div class="tooltip-arrow" data-popper-arrow></div>
                   </div>

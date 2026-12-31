@@ -19,7 +19,6 @@ initiateDocsAiTools();
 initiateExampleAI();
 initiateColorSchemeMenu();
 
-const codeBlockElements = document.getElementsByClassName('shiki-code-block');
 const logoTokens = new Map();
 
 const customShikiTheme = createCssVariablesTheme({
@@ -29,8 +28,7 @@ const customShikiTheme = createCssVariablesTheme({
     fontStyle: true,
 });
 
-// Convert HTMLCollection to Array before using forEach
-Array.from(codeBlockElements).forEach(async (e) => {
+async function highlightCode(e) {
     // Get the text content instead of innerHTML to preserve HTML entities
     const code = e.textContent;
     const language = e.getAttribute('data-language');
@@ -53,6 +51,36 @@ Array.from(codeBlockElements).forEach(async (e) => {
             );
         }
     }
+}
+
+// Large examples produce thousands of syntax tokens per tab. Keep the source
+// readable and the panel height stable until that tab approaches the viewport.
+const highlightObserver =
+    typeof IntersectionObserver === 'undefined'
+        ? null
+        : new IntersectionObserver(
+              (entries, observer) => {
+                  for (const { target, isIntersecting } of entries) {
+                      if (!isIntersecting) continue;
+                      observer.unobserve(target);
+                      highlightCode(target.parentElement);
+                  }
+              },
+              { rootMargin: '600px 0px' }
+          );
+
+document.querySelectorAll('.shiki-code-block').forEach((element) => {
+    if (!highlightObserver || !element.closest('[data-code-wrapper]')) {
+        highlightCode(element);
+        return;
+    }
+
+    const pre = document.createElement('pre');
+    pre.style.backgroundColor = 'var(--shiki-background)';
+    pre.style.color = 'var(--shiki-foreground)';
+    pre.textContent = element.textContent;
+    element.replaceChildren(pre);
+    highlightObserver.observe(pre);
 });
 
 // Algolia docsearch
@@ -299,21 +327,25 @@ const initiatePreviewState = (element, iframe) => {
         changed();
     });
 
+    let activeDevice = element.querySelector('.toggle-full-view');
     for (const [view, width] of [
         ['full', 'desktop'],
         ['tablet', 'tablet'],
         ['mobile', 'mobile'],
     ]) {
-        element
-            .querySelector(`.toggle-${view}-view`)
-            ?.addEventListener('click', () => {
-                if (agent) agent.setWidth(width);
-                else {
-                    iframe.classList.toggle('max-w-sm', width === 'mobile');
-                    iframe.classList.toggle('max-w-lg', width === 'tablet');
-                }
-                changed();
-            });
+        const button = element.querySelector(`.toggle-${view}-view`);
+        button?.addEventListener('click', () => {
+            if (button === activeDevice) return;
+            activeDevice?.setAttribute('aria-pressed', 'false');
+            button.setAttribute('aria-pressed', 'true');
+            activeDevice = button;
+            if (agent) agent.setWidth(width);
+            else {
+                iframe.classList.toggle('max-w-sm', width === 'mobile');
+                iframe.classList.toggle('max-w-lg', width === 'tablet');
+            }
+            changed();
+        });
     }
     return resize;
 };
